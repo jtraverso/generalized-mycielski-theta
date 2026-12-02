@@ -1,0 +1,16 @@
+name: Mycielski theta Palomar preflight
+on:
+  push:
+    branches: [palomar/v1.0]
+permissions:
+  contents: read
+jobs:
+  compare:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: myctheta1001
+      mode: full
+      options: '{"project_path":"formalization/Mycielski","comparator_config_path":"formalization/Mycielski/comparator.json","formalization_metadata_path":"formalization/Mycielski/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

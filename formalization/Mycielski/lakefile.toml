@@ -1,0 +1,164 @@
+name = "mycielskiTheta"
+version = "0.1.0"
+defaultTargets = ["Compression", "Lift", "ThreeLayers", "Coloring", "ThreeLayerPolynomial", "GeneralExistence", "GeneralUnique", "SpectralPair", "Coordinates", "Optimality", "Attainment", "KernelCompression", "EdgeBound", "Duality", "ThetaThree", "ConeBlocks", "InputThree", "StrictGrowth", "Universal", "SDPOptimum", "Anchor", "ScalarBlocks", "SevenAngle", "Angle", "WeakParameter", "WeakDualSeparation", "ExponentialGeometry", "ExponentialWitness", "WeakCompression", "AngleAsymptotic", "ExponentialLower", "WeakLift", "WeakDualWeight", "ExponentialRate", "WeakDualKernel", "WeakTransform", "ScalarDomain", "ExponentialTransform", "AngleAdvance", "RealThree", "AngleSaturation", "AngleOptimal", "LayerRecurrence", "TransformRates", "AngleMap", "ScalarOrder", "AngleIteration", "OptimalRank"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Compression"
+
+[[lean_lib]]
+name = "Lift"
+
+[[lean_lib]]
+name = "ThreeLayers"
+
+[[lean_lib]]
+name = "Coloring"
+
+[[lean_lib]]
+name = "ThreeLayerPolynomial"
+
+[[lean_lib]]
+name = "GeneralExistence"
+
+[[lean_lib]]
+name = "GeneralUnique"
+
+[[require]]
+name = "lovasz_theta"
+git = "https://github.com/jinshanmu/LovaszTheta.git"
+rev = "37019ecfa2c34ce22c8a9fe9f54e97efb01c71df"
+subDir = "Lean"
+
+[[lean_lib]]
+name = "SpectralPair"
+
+[[lean_lib]]
+name = "Coordinates"
+
+[[lean_lib]]
+name = "Optimality"
+
+[[lean_lib]]
+name = "Attainment"
+
+[[lean_lib]]
+name = "KernelCompression"
+
+[[lean_lib]]
+name = "EdgeBound"
+
+[[lean_lib]]
+name = "Duality"
+
+[[lean_lib]]
+name = "ThetaThree"
+
+[[lean_lib]]
+name = "ConeBlocks"
+
+[[lean_lib]]
+name = "InputThree"
+
+[[lean_lib]]
+name = "StrictGrowth"
+
+[[lean_lib]]
+name = "Universal"
+
+[[lean_lib]]
+name = "SDPOptimum"
+
+[[lean_lib]]
+name = "Anchor"
+
+[[lean_lib]]
+name = "ScalarBlocks"
+
+[[lean_lib]]
+name = "SevenAngle"
+
+[[lean_lib]]
+name = "Angle"
+
+[[lean_lib]]
+name = "WeakParameter"
+
+[[lean_lib]]
+name = "WeakDualSeparation"
+
+[[lean_lib]]
+name = "ExponentialGeometry"
+
+[[lean_lib]]
+name = "ExponentialWitness"
+
+[[lean_lib]]
+name = "WeakCompression"
+
+[[lean_lib]]
+name = "AngleAsymptotic"
+
+[[lean_lib]]
+name = "ExponentialLower"
+
+[[lean_lib]]
+name = "WeakLift"
+
+[[lean_lib]]
+name = "WeakDualWeight"
+
+[[lean_lib]]
+name = "ExponentialRate"
+
+[[lean_lib]]
+name = "WeakDualKernel"
+
+[[lean_lib]]
+name = "WeakTransform"
+
+[[lean_lib]]
+name = "ScalarDomain"
+
+[[lean_lib]]
+name = "ExponentialTransform"
+
+[[lean_lib]]
+name = "AngleAdvance"
+
+[[lean_lib]]
+name = "RealThree"
+
+[[lean_lib]]
+name = "AngleSaturation"
+
+[[lean_lib]]
+name = "AngleOptimal"
+
+[[lean_lib]]
+name = "LayerRecurrence"
+
+[[lean_lib]]
+name = "TransformRates"
+
+[[lean_lib]]
+name = "AngleMap"
+
+[[lean_lib]]
+name = "ScalarOrder"
+
+[[lean_lib]]
+name = "AngleIteration"
+
+[[lean_lib]]
+name = "OptimalRank"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

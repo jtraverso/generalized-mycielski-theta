@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MycielskiRegistry.cone_theta_mono",
+    "MycielskiRegistry.cone_theta_congr"
+  ],
+  "definition_names": [
+    "MycielskiRegistry.thetaValue",
+    "MycielskiTheta.LayerLink",
+    "MycielskiTheta.coneAdj",
+    "MycielskiTheta.generalizedGraph"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

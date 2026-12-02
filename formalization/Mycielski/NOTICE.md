@@ -1,0 +1,1 @@
+The proof sources are from the Lean archive of preprint 1.0. The original code is licensed under Apache-2.0. The solution imports Jinshan Mu’s LovaszTheta dependency as pinned in the manifest. The independent challenge spells out the trace-one SDP and uses the author’s definition of the generalized graph.

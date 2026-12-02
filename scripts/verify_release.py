@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "preprints/MYCIELSKI"
 FORMAL = PAPER / "05_formalization"
 VERSION = "mycielski-theta-lean-v1.0"
-ARCHIVE = "generalized-mycielski-theta-v1.0-rc.zip"
+ARCHIVE = "generalized-mycielski-theta-v1.0.zip"
 
 def require(condition, message):
     if not condition:
@@ -101,7 +101,7 @@ def check_records():
     require(len(editorial["editions"])==4, "Four typeset editions")
     release=json.loads((ROOT/"publication/MYCIELSKI_RELEASE_AUDIT.json").read_text())
     require(release["cff_sha256"]==digest(ROOT/"CITATION.cff"), "CFF validation record")
-    require(json.loads((ROOT/"PUBLICATION_INDEX.json").read_text())["status"]=="private-release-candidate", "Publication status")
+    require(json.loads((ROOT/"PUBLICATION_INDEX.json").read_text())["status"]=="public-preprint", "Publication status")
 
 def main():
     root_count=verify_manifest(ROOT, ROOT/"manifest_sha256.txt", True)

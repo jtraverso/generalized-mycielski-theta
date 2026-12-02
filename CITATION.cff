@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Private preprint 1.0 for final author review. Please use the public release metadata after publication."
+message: "Please cite the preprint when using the manuscript, companion or accompanying code."
 type: software
 title: "The Lovász theta number of generalized Mycielski graphs: manuscript and formalization companion"
 version: "1.0"

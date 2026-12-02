@@ -1,8 +1,8 @@
 {
   "id": "MYCIELSKI",
   "version": "1.0",
-  "status": "private-release-candidate",
-  "candidate_date": "2026-12-02",
+  "status": "public-preprint",
+  "release_date": "2026-12-02",
   "title": "The Lovász theta number of generalized Mycielski graphs",
   "author": "Juan Pablo Traverso Gianini",
   "languages": [
@@ -17,7 +17,7 @@
   "preprint": "preprints/MYCIELSKI",
   "formalization": "preprints/MYCIELSKI/05_formalization/mycielski-theta-lean-v1.0.zip",
   "audit": "publication/AUDIT.md",
-  "distribution": "generalized-mycielski-theta-v1.0-rc.zip",
+  "distribution": "generalized-mycielski-theta-v1.0.zip",
   "repository": "https://github.com/jtraverso/generalized-mycielski-theta",
   "canonical_format": "md",
   "doi_status": "reserved",

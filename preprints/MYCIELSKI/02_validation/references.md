@@ -2,7 +2,7 @@
 
 Review date 2 December 2026. Reference numbers follow the release manuscript. The research was directed at the stated graph parameters and at recent work on the same construction.
 
-The original two-layer construction is due to Jan Mycielski [12], *Colloquium Mathematicum* 3 (1955), 161–162. For the arbitrary-height definition in the notation used here, see Csonka and Simonyi [1, Definition 12]. [Mycielski’s article](https://doi.org/10.4064/cm-3-2-161-162)
+The original two-layer construction is due to Jan Mycielski [12], *Colloquium Mathematicum* 3 (1955), 161–162. For the arbitrary-height definition in the notation used here, see Csonka and Simonyi [1, Definition 12]. Page 161 prints the title as “Sur le coloriage des graphs”. Reference [12] follows that spelling. [Facsimile, p. 161](https://matwbn.icm.edu.pl/ksiazki/cm/cm3/cm3119.pdf) · [Mycielski’s article](https://doi.org/10.4064/cm-3-2-161-162)
 
 ## Published problem and closest results
 

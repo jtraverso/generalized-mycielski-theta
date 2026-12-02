@@ -10,4 +10,4 @@ The [publication index](../../README.md) links to the English and Spanish manusc
 | [04_integrity](04_integrity) | SHA-256 manifest of this preprint |
 | [05_formalization](05_formalization) | Bilingual companion and frozen Lean sources with checksums and reproduction instructions |
 
-The [internal release audit](../../publication/AUDIT.md) records the verification scope of this candidate.
+The [internal release audit](../../publication/AUDIT.md) records the verification scope of this edition.

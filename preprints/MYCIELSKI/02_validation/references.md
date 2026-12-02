@@ -2,6 +2,8 @@
 
 Review date 2 December 2026. Reference numbers follow the release manuscript. The research was directed at the stated graph parameters and at recent work on the same construction.
 
+The original two-layer construction is due to Jan Mycielski [12], *Colloquium Mathematicum* 3 (1955), 161–162. For the arbitrary-height definition in the notation used here, see Csonka and Simonyi [1, Definition 12]. [Mycielski’s article](https://doi.org/10.4064/cm-3-2-161-162)
+
 ## Published problem and closest results
 
 1. B. Csonka and G. Simonyi, *Shannon Capacity, Lovász Theta Number and the Mycielski Construction*, IEEE Transactions on Information Theory 70(11) (2024), 7632–7646. Theorem 2 treats height two. Section 5, Question 2 asks whether, for heights greater than two, the complementary Lovász theta number of the base determines that of the generalized construction. This is a published question with a precise affirmative answer in Theorem 1.1. The paper also asks other questions, including ones about the asymptotic spectrum and Shannon capacity. Those have distinct statements. [Original paper](https://arxiv.org/pdf/2312.09224) · [Journal DOI](https://doi.org/10.1109/TIT.2024.3394775) · [Institutional record](https://real.mtak.hu/196180/)

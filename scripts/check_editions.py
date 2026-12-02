@@ -73,7 +73,7 @@ def check_mirror(left, right):
             "formula_occurrences": len(md_math(left)), "errors": errors}
 
 
-def pdf_checks(path, md, tex, is_manuscript, language):
+def pdf_checks(path, md, tex, is_manuscript, language, doi):
     errors = []
     source_title = next(s[2:] for s in md.splitlines() if s.startswith("# "))
     source_cover = md.split("\n## ", 1)[0]
@@ -92,8 +92,9 @@ def pdf_checks(path, md, tex, is_manuscript, language):
         errors.append("Source is missing the absolute companion link or a pinned software or Palomar citation.")
     if expected_local_links:
         errors.append("The standalone document contains a relative external hyperlink.")
-    if not re.search(r"\bDOI\s*:?\s+xxxx\b", source_cover, re.I):
-        errors.append("Source cover is missing the DOI placeholder.")
+    doi_url = "https://doi.org/" + doi
+    if f"DOI [{doi}]({doi_url})" not in source_cover:
+        errors.append("Source cover must display and link to the DOI in the publication index.")
     if not re.search(r"\\documentclass\[[^\]]*11pt[^\]]*a4paper[^\]]*\]\{article\}", tex):
         errors.append("LaTeX does not declare the series's 11pt A4 article class.")
     if not re.search(r"\\usepackage\[margin=1in\]\{geometry\}", tex):
@@ -120,8 +121,10 @@ def pdf_checks(path, md, tex, is_manuscript, language):
         first_page = pdf[0].get_text()
         if plain_key(source_title) not in plain_key(first_page):
             errors.append("The document title is missing from the rendered cover.")
-        if not re.search(r"\bDOI\s*:?\s+xxxx\b", first_page, re.I):
-            errors.append("The rendered cover is missing the DOI placeholder.")
+        if not re.search(r"\bDOI\s*:?\s+" + re.escape(doi) + r"(?![0-9])", first_page):
+            errors.append("The rendered cover is missing the indexed DOI.")
+        if doi_url not in {link.get("uri") for link in pdf[0].get_links()}:
+            errors.append("The cover DOI link differs from the publication index.")
         if "preprint10" not in plain_key(first_page):
             errors.append("The preprint version is missing from the rendered cover.")
         forbidden = ("private release", "release candidate", "private draft", "review draft",
@@ -191,8 +194,6 @@ def pdf_checks(path, md, tex, is_manuscript, language):
             errors.append("The median left edge of the text is not at the series margin.")
         if not body_ends or abs(median(body_ends)-(A4_BP[0]-72)) > 8:
             errors.append("The right edge of the text is inconsistent with the series margins.")
-        if any("doi.org/xxxx" in u for u in links):
-            errors.append("The placeholder DOI must remain unlinked.")
         if section_errors:
             errors.append(f"Bookmark destinations omit heading text: {section_errors}")
         if set(tags_on_page) != set(expected_tags):
@@ -219,7 +220,7 @@ def pdf_checks(path, md, tex, is_manuscript, language):
             "format": "A4 portrait", "regular_body_font": BODY_FACE, "regular_body_point_size_bp": BODY_SIZE_BP,
             "body_characters_in_regular_series_font": body_characters,
             "median_text_edges_bp": [round(median(body_starts), 2), round(median(body_ends), 2)],
-            "cover_doi": "xxxx", "document_language": lang, "bookmarks": len(headings), "display_math": sum(d for d, _ in forms),
+            "cover_doi": doi, "document_language": lang, "bookmarks": len(headings), "display_math": sum(d for d, _ in forms),
             "inline_math": sum(not d for d, _ in forms), "equation_labels_at_right_margin":
             {tag: sorted(tags_on_page.get(tag, set())) for tag in expected_tags},
             "expected_external_links_verified": sorted(links),
@@ -233,9 +234,13 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     report = {"scope": "Markdown–TeX formula comparison and bilingual source alignment. Verification of "
-                       "PDF cover, version and DOI placeholder, hyperlinks, bookmarks, printed equation numbers, "
+                       "PDF cover, version and indexed DOI, hyperlinks, bookmarks, printed equation numbers, "
                        "vector figure, A4 geometry, series typography, page numbers, and page-edge clipping.",
               "language_pairs": {}, "editions": []}
+    index = json.loads((args.package.parents[1] / "PUBLICATION_INDEX.json").read_text(encoding="utf-8"))
+    doi = index["doi"]
+    if not re.fullmatch(r"10\.5281/zenodo\.[0-9]+", doi):
+        raise ValueError("Expected a Zenodo DOI in the publication index.")
     all_errors = []
     for group, stem, folder in (("manuscripts", "mycielski_theta", "01_manuscript"),
                                 ("companions", "companion", "05_formalization")):
@@ -245,7 +250,7 @@ def main():
             md = file_base.with_suffix(".md").read_text(encoding="utf-8")
             tex = file_base.with_suffix(".tex").read_text(encoding="utf-8")
             sources.append(md)
-            single = pdf_checks(file_base.with_suffix(".pdf"), md, tex, group == "manuscripts", lg)
+            single = pdf_checks(file_base.with_suffix(".pdf"), md, tex, group == "manuscripts", lg, doi)
             report["editions"].append(single)
             all_errors.extend(single["errors"])
         comparison = check_mirror(*sources)
@@ -255,7 +260,7 @@ def main():
     serialized = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         if not all_errors:
-            args.output.write_text(serialized, encoding="utf-8")
+            args.output.write_text(serialized, encoding="utf-8", newline="\n")
         print(f"{len(report['editions'])} PDFs checked; {len(all_errors)} finding(s).")
         for error in all_errors:
             print(error)

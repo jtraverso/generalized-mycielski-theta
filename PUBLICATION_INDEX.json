@@ -20,5 +20,6 @@
   "distribution": "generalized-mycielski-theta-v1.0-rc.zip",
   "repository": "https://github.com/jtraverso/generalized-mycielski-theta",
   "canonical_format": "md",
-  "doi_status": "awaiting_reservation"
+  "doi_status": "reserved",
+  "doi": "10.5281/zenodo.24749843"
 }

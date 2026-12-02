@@ -5,7 +5,8 @@ Independent researcher, Santiago, Chile
 [jtraverso@gmail.com](mailto:jtraverso@gmail.com) · [ORCID 0009-0003-6068-4096](https://orcid.org/0009-0003-6068-4096)
 
 Formal companion · Preprint 1.0 · December 2, 2026  
-DOI xxxx
+DOI [10.5281/zenodo.24749843](https://doi.org/10.5281/zenodo.24749843)  
+Publication repository: [https://github.com/jtraverso/generalized-mycielski-theta](https://github.com/jtraverso/generalized-mycielski-theta)
 
 ## Abstract
 

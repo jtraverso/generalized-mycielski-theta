@@ -31,18 +31,25 @@
 
 \hypersetup{pdfauthor={Juan Pablo Traverso Gianini},pdftitle={The Lovász theta number of generalized Mycielski graphs},pdflang={en-US},colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
 \title{The Lovász theta number of generalized Mycielski graphs}\author{Juan Pablo Traverso Gianini\\\small Independent researcher, Santiago, Chile\\\small \href{mailto:jtraverso@gmail.com}{jtraverso@gmail.com}\\\small \href{https://orcid.org/0009-0003-6068-4096}{ORCID: 0009-0003-6068-4096}}\date{}\begin{document}\raggedbottom\maketitle
-\begin{center}\textbf{Preprint 1.0 --- December 2, 2026}\\DOI xxxx\end{center}
+\begin{center}\textbf{Preprint 1.0 --- December 2, 2026}\\DOI \href{https://doi.org/10.5281/zenodo.24749843}{10.5281/zenodo.24749843}\\Publication repository: \href{https://github.com/jtraverso/generalized-mycielski-theta}{\url{https://github.com/jtraverso/generalized-mycielski-theta}}\end{center}
 \subsection{Abstract}\label{abstract}
 
-Csonka and Simonyi asked whether the complementary Lovász theta number of a generalized Mycielski graph is determined by that of its base graph. We answer their question at every positive height. For a base value \(t\ge2\) and \(r\) layers, the new value is \(F_r(t)=1+1/s_r\), where \(s_r\) is the optimum of a semidefinite program with two blocks of orders \(r+1\) and \(r\). Its size is independent of the number of vertices of the base graph. The same function gives the ordinary vector chromatic number when evaluated at that parameter of the base. The two blocks have rank one at a common optimum. This gives an explicit lift of any optimal strict or weak coloring of the base from \(d\) dimensions to \(d+1\). A scalar test with \(r-1\) steps decides feasibility at any trial slope. At height three and every \(t\ge2\), the increment \(F_3(t)-t\) is the unique root of a sextic on an explicit interval. As the height grows, the increment is asymptotic to \(\pi^2/(8r^2)\) at \(t=2\), and for each fixed \(t>2\) it decays as \((t-1+\sqrt{t(t-2)})^{-2r}\) up to positive factors depending only on \(t\).
+In 2024, Csonka and Simonyi {[}1, Question 2{]} asked whether the complementary Lovász theta number of a generalized Mycielski graph is determined by that of its base graph. We answer their question at every positive height. For a base value \(t\ge2\) and \(r\) layers, the new value is \(F_r(t)=1+1/s_r\), where \(s_r\) is the optimum of a semidefinite program with two blocks of orders \(r+1\) and \(r\). Its size is independent of the number of vertices of the base graph. The same function gives the ordinary vector chromatic number when evaluated at that parameter of the base. The two blocks have rank one at a common optimum. This gives an explicit lift of any optimal strict or weak coloring of the base from \(d\) dimensions to \(d+1\). A scalar test with \(r-1\) steps decides feasibility at any trial slope. At height three and every \(t\ge2\), the increment \(F_3(t)-t\) is the unique root of a sextic on an explicit interval. As the height grows, the increment is asymptotic to \(\pi^2/(8r^2)\) at \(t=2\), and for each fixed \(t>2\) it decays as \((t-1+\sqrt{t(t-2)})^{-2r}\) up to positive factors depending only on \(t\).
 
 \textbf{Keywords.} Lovász theta number, generalized Mycielski construction, vector coloring, semidefinite programming.
 
 \subsection{1. Introduction}\label{1-introduction}
 
+Mycielski's construction {[}12{]} keeps the original graph and adds a copy of each vertex. Each copy is adjacent to the original neighbors of its vertex, the copies form an independent set, and a new vertex, the apex, is joined to every copy. Starting from a single edge gives the pentagon in Figure 1.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.53\linewidth]{figures/mycielski-pentagon.pdf}
+\par\smallskip\begin{minipage}{.94\linewidth}\small \emph{Figure 1.} The base edge \(uv\) remains. The copy \(u'\) is joined to \(v\), and \(v'\) to \(u\). Joining the apex \(a\) to both copies closes the five-cycle.
+\end{minipage}\end{figure}
+
 The height-\(r\) generalized Mycielski construction takes a single edge to the odd cycle \(C_{2r+1}\). Its complementary Lovász theta number is \(1+1/\cos(\pi/(2r+1))\) by the odd-cycle formula and the identity for vertex-transitive graphs {[}4, Corollary 5 and Theorem 8{]}. Theorem 5.1 also recovers this value directly from the scalar program. We show that the same value is obtained from every base graph with complementary theta number two. More generally, at each height the value on the base graph determines the value on its generalized Mycielski graph.
 
-Throughout, \(G=(V,E)\) is a finite simple graph with at least one vertex, and \(\bar\vartheta(G)=\vartheta(\overline G)\). The generalized Mycielski graph \(M_r(G)\) has vertices \((i,v)\) for \(0\le i<r\) and \(v\in V\), together with an apex \(\star\). Layer zero contains a copy of \(G\). For each \(uv\in E\) and \(0\le i<r-1\), join \((i,u)\) to \((i+1,v)\) and \((i,v)\) to \((i+1,u)\). Join the apex to every vertex in layer \(r-1\). These are all the edges. In particular, \(M_2\) is the ordinary construction and \(M_1\) adds a vertex adjacent to all vertices of \(G\).
+Throughout, \(G=(V,E)\) is a finite simple graph with at least one vertex, and \(\bar\vartheta(G)=\vartheta(\overline G)\). The generalized Mycielski graph \(M_r(G)\) {[}1, Definition 12{]} has vertices \((i,v)\) for \(0\le i<r\) and \(v\in V\), together with an apex \(\star\). Layer zero contains a copy of \(G\). For each \(uv\in E\) and \(0\le i<r-1\), join \((i,u)\) to \((i+1,v)\) and \((i,v)\) to \((i+1,u)\). Join the apex to every vertex in layer \(r-1\). These are all the edges. In particular, \(M_2\) is the ordinary construction and \(M_1\) adds a vertex adjacent to all vertices of \(G\).
 
 Csonka and Simonyi computed \(\bar\vartheta(M_2(G))\) from \(\bar\vartheta(G)\) {[}1, Theorem 2{]}. They asked whether the base value also suffices for \(r>2\) {[}1, Section 5, Question 2{]}. Tardif obtained an analogous formula for the fractional chromatic number at every height {[}2{]}. For the complementary fractional Haemers bound over a fixed field, Csonka proved a general upper bound and equality when the base bound equals the clique number {[}3{]}. We consider two parameters defined by vector colorings.
 
@@ -93,6 +100,7 @@ We use complementary slackness on the base graph to choose weights on its ordere
 
 Let \(J\) be the all-ones matrix, \(\mathbf1\) the all-ones vector, and \(\langle X,Z\rangle=\operatorname{tr}(XZ)\) for real symmetric matrices. The strict trace-one maximization is the theta program of Lovász {[}4, Theorem 4{]} applied to the complement. The vector coloring formulation and its dual are given by Karger, Motwani, and Sudan {[}5, Theorem 8.1 and its proof{]}. For the weak convention we use the primal and dual programs for the vector chromatic number in {[}7, programs (P) and (D){]}. The dual maximizes \(\langle J,X\rangle\) over \(X\succeq0\) of trace one, with \(X_{uv}=0\) on distinct nonadjacent vertices. The primal minimizes \(\tau\) over \(Z\succeq0\) with diagonal \(\tau-1\). The conditions on an edge \(uv\) are as follows.
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
 \toprule\noalign{}
@@ -102,6 +110,7 @@ Strict & Any real value & \(Z_{uv}=-1\) \\
 Weak & \(X_{uv}\ge0\) & \(Z_{uv}\le-1\) \\
 \bottomrule
 \end{tabular}\end{table}
+}
 
 Dividing \(Z\) by \(\tau-1\) gives the Gram matrix of a coloring. Conversely, multiplying the Gram matrix of a \(\tau\)-coloring by \(\tau-1\) gives a feasible \(Z\). Thus the minimum is \(t\). Both programs attain that same value by semidefinite duality. For strict feasibility on the maximizing side take \(I/n+\epsilon A_G\), where \(n=|V|\), \(A_G\) is the adjacency matrix, and \(\epsilon>0\) is small. On the minimizing side take \(\tau I-J\) with \(\tau>n\) in the strict convention, or \((\tau+1)I-2J\) with \(\tau+1>2n\) in the weak convention.
 
@@ -214,6 +223,7 @@ The base edge product is at most \(x_0^2-ba(x_0)^2=-s\). On consecutive layers i
 
 \textbf{Example (adjusting the first two layers).} Take \(r=3\) and \(t=3\), so \(b=1/2\). Choose \(c=5/13\), giving the prescribed slope \(s=b-(1+b)c^2=47/169\). The first row uses the amplitudes \((0,0,3/5,1)\), with the apex last. The next four columns give the base value \(x_0^2-b(1-x_0^2)\) and the three link values \(f_b(x_i,x_{i+1})\).
 
+{\def\LTcaptype{none} % do not increment counter
 \begin{table}[H]\centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}@{}}
 \toprule\noalign{}
@@ -223,6 +233,7 @@ Amplitudes & Base & Layers 0 and 1 & Layers 1 and 2 & Layer 2 and apex \\
 \((5/13,5/13,3/5,1)\) & \(-47/169\) & \(97/169\) & \(3/5\) & \(3/5\) \\
 \bottomrule
 \end{tabular}\end{table}
+}
 
 To read the first row as a coloring of \(M_3(K_3)\), take three unit vectors at mutual angles of \(120\) degrees on the base and use the formula above. Every base edge product is \(-1/2\), and the products on the next three types of edges are the negatives of the corresponding link values. The largest weak slope of this particular coloring is therefore \(2/5\), attained on the edges between layers one and two.
 
@@ -266,13 +277,13 @@ Set \(g_0=\sqrt{(b-s)/(1+b)}\) and \(g_{i+1}=U_s(g_i)\). Then \(s\) is feasible 
 (y,v)=D^{-1}\big(sx+K\sqrt{D-s^2},\,sK-x\sqrt{D-s^2}\big).
 \]
 
-Its second coordinate is nonnegative because \(s\ge x\). This point is the right endpoint of the feasible arc in the first quadrant (Figure 1). Indeed \(f_b(x,x)\ge b\ge s\), \(f_b(x,1)<s\), and \(y\mapsto f_b(x,y)\) is concave. This proves (3.3). The two formulas agree at \(s=x\), so \(U_s(x)\) is continuous jointly in \((s,x)\) on the indicated domain.
+Its second coordinate is nonnegative because \(s\ge x\). This point is the right endpoint of the feasible arc in the first quadrant (Figure 2). Indeed \(f_b(x,x)\ge b\ge s\), \(f_b(x,1)<s\), and \(y\mapsto f_b(x,y)\) is concave. This proves (3.3). The two formulas agree at \(s=x\), so \(U_s(x)\) is continuous jointly in \((s,x)\) on the indicated domain.
 
 For \(0\le x\le y\), raising \(x\) toward \(y\) cannot decrease \(f_b(x,y)\). For \(x<1\), this follows from \(y\sqrt{1-x^2}\ge x\sqrt{1-y^2}\) and \(b\le1\), and the endpoint follows by continuity. To see that \(U_s\) is nondecreasing, suppose \(x'\ge x\). If \(x'<U_s(x)\), then \(U_s(x)\) is still feasible from \(x'\). If \(x'\ge U_s(x)\), then \(U_s(x')\ge x'\ge U_s(x)\) since \(f_b(x',x')\ge b\). Induction now shows that \(g_i\) is the largest reachable amplitude at layer \(i\). The terminal constraint in (2.2) proves the criterion. \nobreak\hfill\(\square\)
 
 \begin{figure}[H]\centering
 \includegraphics[width=.53\linewidth]{figures/one-step-feasibility.pdf}
-\par\smallskip\begin{minipage}{.94\linewidth}\small \emph{Figure 1.} A single step in Proposition 3.2. For \(b=3/4\), \(x=3/5\), and \(s=93/125\), the link inequality on \(y^2+v^2=1\) is \(y+v\ge31/25\). The line meets the quarter circle at \((7/25,24/25)\) and \((24/25,7/25)\). The largest feasible next amplitude is the horizontal coordinate of the second point, \(U_s(x)=24/25\).
+\par\smallskip\begin{minipage}{.94\linewidth}\small \emph{Figure 2.} A single step in Proposition 3.2. For \(b=3/4\), \(x=3/5\), and \(s=93/125\), the link inequality on \(y^2+v^2=1\) is \(y+v\ge31/25\). The line meets the quarter circle at \((7/25,24/25)\) and \((24/25,7/25)\). The largest feasible next amplitude is the horizontal coordinate of the second point, \(U_s(x)=24/25\).
 \end{minipage}\end{figure}
 
 Proposition 3.2 gives a bisection procedure for \(F_r(t)\) on the slope interval \([b/(1+b),b]\). At each midpoint \(s\), the test computes \(g_0,\ldots,g_{r-1}\) and retains the upper half when \(g_{r-1}\ge s\) or the lower half otherwise. Convexity of (2.1) makes the feasible slopes an interval, and taking \(1+1/s\) at the two positive endpoints bounds \(F_r(t)\).
@@ -575,4 +586,6 @@ ChatGPT/Codex (OpenAI) assisted with the development and checking of the argumen
 {[}10{]} J. P. Traverso Gianini. \emph{Lovász's bound on the Shannon capacity}. Palomar Registry, entry PALOMAR-2026-10-21-000003, version 1. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000003&version=1}{Palomar}
 
 {[}11{]} J. Mu. \emph{LovaszTheta}. Lean library, revision \texttt{37019ec}. \href{https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df}{GitHub}
+
+{[}12{]} J. Mycielski. Sur le coloriage des graphs. \emph{Colloquium Mathematicum} \textbf{3} (1955), 161--162. \href{https://doi.org/10.4064/cm-3-2-161-162}{10.4064/cm-3-2-161-162}
 \end{document}

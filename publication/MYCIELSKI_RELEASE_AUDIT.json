@@ -5,7 +5,7 @@
   "public_release": false,
   "citation_schema": "https://citation-file-format.github.io/1.2.0/schema.json",
   "citation_schema_check": "pass",
-  "cff_sha256": "124099022133bbb1ccfdea5493928ace0a771f7f2195ea6efa7f93a98256a70d",
+  "cff_sha256": "b25cb53a2edef0f4dc8384a1d6c2dc031f6adaf89e4f80cd968cf2bd2d540951",
   "formalization_sha256": "a4f6d11a5229535ca93f2358f0ccd3cd5e977f4942817a33663298829ff0cb93",
   "formalization_build": "8a781faccbf49f186f996f22ce3df9a9ab4b7ab3",
   "lean_job": "https://github.com/jtraverso/combinatorics-graph-theory-papers/actions/runs/46860365074/job/143387730164",

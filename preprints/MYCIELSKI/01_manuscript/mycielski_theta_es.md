@@ -5,19 +5,26 @@ Investigador independiente, Santiago, Chile
 [jtraverso@gmail.com](mailto:jtraverso@gmail.com) · [ORCID 0009-0003-6068-4096](https://orcid.org/0009-0003-6068-4096)
 
 Preprint 1.0 · 2 de diciembre de 2026  
-DOI xxxx
+DOI [10.5281/zenodo.24749843](https://doi.org/10.5281/zenodo.24749843)  
+Repositorio de la publicación: [https://github.com/jtraverso/generalized-mycielski-theta](https://github.com/jtraverso/generalized-mycielski-theta)
 
 ## Resumen
 
-Csonka y Simonyi preguntaron si el número theta complementario de Lovász de un grafo determina el de su grafo de Mycielski generalizado. Demostramos que así ocurre para toda altura positiva. Si el grafo inicial tiene valor $t\ge2$ y la construcción tiene $r$ capas, el valor en el cono es $F_r(t)=1+1/s_r$, donde $s_r$ es el óptimo de un programa semidefinido con dos bloques de órdenes $r+1$ y $r$. El tamaño del programa es independiente del número de vértices del grafo inicial. La misma función transforma el número cromático vectorial de la base en el del cono. Existe una solución óptima en la que los dos bloques tienen rango uno. A partir de ella obtenemos una fórmula que extiende cualquier coloración vectorial óptima de la base, estricta o débil, de $d$ dimensiones a $d+1$. Para decidir si una pendiente es factible basta un cálculo escalar de $r-1$ pasos. A altura tres, para todo $t\ge2$, el incremento $F_3(t)-t$ es la única raíz de un polinomio de grado seis en un intervalo explícito. Cuando la altura crece, el incremento es asintótico a $\pi^2/(8r^2)$ en $t=2$. Para cada $t>2$ fijo, decrece como $(t-1+\sqrt{t(t-2)})^{-2r}$ salvo factores positivos que dependen solo de $t$.
+En 2024, Csonka y Simonyi [1, pregunta 2] preguntaron si el número theta complementario de Lovász de un grafo determina el de su grafo de Mycielski generalizado. Demostramos que así ocurre para toda altura positiva. Si el grafo inicial tiene valor $t\ge2$ y la construcción tiene $r$ capas, el valor en el cono es $F_r(t)=1+1/s_r$, donde $s_r$ es el óptimo de un programa semidefinido con dos bloques de órdenes $r+1$ y $r$. El tamaño del programa es independiente del número de vértices del grafo inicial. La misma función transforma el número cromático vectorial de la base en el del cono. Existe una solución óptima en la que los dos bloques tienen rango uno. A partir de ella obtenemos una fórmula que extiende cualquier coloración vectorial óptima de la base, estricta o débil, de $d$ dimensiones a $d+1$. Para decidir si una pendiente es factible basta un cálculo escalar de $r-1$ pasos. A altura tres, para todo $t\ge2$, el incremento $F_3(t)-t$ es la única raíz de un polinomio de grado seis en un intervalo explícito. Cuando la altura crece, el incremento es asintótico a $\pi^2/(8r^2)$ en $t=2$. Para cada $t>2$ fijo, decrece como $(t-1+\sqrt{t(t-2)})^{-2r}$ salvo factores positivos que dependen solo de $t$.
 
 **Palabras clave.** Número theta de Lovász, construcción de Mycielski generalizada, coloración vectorial, programación semidefinida.
 
 ## 1. Introducción
 
+La construcción de Mycielski [12] conserva el grafo original y añade una copia de cada vértice. Cada copia se une a los vecinos originales del vértice que representa. Las copias forman un conjunto independiente y un nuevo vértice, el ápice, se une a todas ellas. Al partir de una sola arista se obtiene el pentágono de la Figura 1.
+
+![Una arista y el pentágono que genera, con las copias y el ápice señalados.](figures/mycielski-pentagon.svg)
+
+*Figura 1.* Se conserva la arista $uv$ de la base. La copia $u'$ se une a $v$, y $v'$ a $u$. Al unir el ápice $a$ a ambas copias se cierra el ciclo de longitud cinco.
+
 La construcción de Mycielski generalizada de altura $r$ transforma el grafo de una sola arista en el ciclo impar $C_{2r+1}$. La fórmula de Lovász para ciclos impares y su identidad para grafos transitivos en vértices dan $1+1/\cos(\pi/(2r+1))$ para el número theta complementario de este ciclo [4, Corolario 5 y Teorema 8]. El Teorema 5.1 recupera ese valor directamente a partir del programa escalar. Demostramos que toda base cuyo número theta complementario es dos da el mismo valor. En general, una vez fijada la altura, basta conocer el valor en la base para determinar el de su grafo de Mycielski generalizado.
 
-En todo el artículo, $G=(V,E)$ es un grafo simple finito con al menos un vértice y $\bar\vartheta(G)=\vartheta(\overline G)$. Los vértices de $M_r(G)$ son los pares $(i,v)$ con $0\le i<r$ y $v\in V$, además de un ápice $\star$. La capa cero contiene una copia de $G$. Por cada $uv\in E$ y cada $0\le i<r-1$, unimos $(i,u)$ con $(i+1,v)$ y $(i,v)$ con $(i+1,u)$. Unimos el ápice con cada vértice de la capa $r-1$. Estas son todas las aristas. En particular, $M_2$ es la construcción ordinaria y $M_1$ añade un vértice adyacente a todos los vértices de $G$.
+En todo el artículo, $G=(V,E)$ es un grafo simple finito con al menos un vértice y $\bar\vartheta(G)=\vartheta(\overline G)$. En la construcción generalizada [1, Definición 12], los vértices de $M_r(G)$ son los pares $(i,v)$ con $0\le i<r$ y $v\in V$, además de un ápice $\star$. La capa cero contiene una copia de $G$. Por cada $uv\in E$ y cada $0\le i<r-1$, unimos $(i,u)$ con $(i+1,v)$ y $(i,v)$ con $(i+1,u)$. Unimos el ápice con cada vértice de la capa $r-1$. Estas son todas las aristas. En particular, $M_2$ es la construcción ordinaria y $M_1$ añade un vértice adyacente a todos los vértices de $G$.
 
 Csonka y Simonyi calcularon $\bar\vartheta(M_2(G))$ a partir de $\bar\vartheta(G)$ [1, Teorema 2] y preguntaron si el valor en la base también basta para $r>2$ [1, Sección 5, pregunta 2]. Tardif obtuvo una fórmula análoga para el número cromático fraccionario en toda altura [2]. Para la cota fraccionaria complementaria de Haemers sobre un cuerpo fijo, Csonka demostró una cota superior general y probó que se alcanza cuando el valor en la base coincide con su número de clique [3]. Aquí estudiamos dos parámetros definidos mediante coloraciones vectoriales.
 
@@ -231,13 +238,13 @@ $$
  (y,v)=D^{-1}\big(sx+K\sqrt{D-s^2},\,sK-x\sqrt{D-s^2}\big).
 $$
 
-Su segunda coordenada es no negativa porque $s\ge x$. Este punto es el extremo derecho del arco factible en el primer cuadrante (Figura 1). En efecto, $f_b(x,x)\ge b\ge s$, $f_b(x,1)<s$ y la función $y\mapsto f_b(x,y)$ es cóncava. Esto demuestra (3.3). Las dos expresiones coinciden cuando $s=x$, por lo que $U_s(x)$ es conjuntamente continua en $(s,x)$ en el dominio indicado.
+Su segunda coordenada es no negativa porque $s\ge x$. Este punto es el extremo derecho del arco factible en el primer cuadrante (Figura 2). En efecto, $f_b(x,x)\ge b\ge s$, $f_b(x,1)<s$ y la función $y\mapsto f_b(x,y)$ es cóncava. Esto demuestra (3.3). Las dos expresiones coinciden cuando $s=x$, por lo que $U_s(x)$ es conjuntamente continua en $(s,x)$ en el dominio indicado.
 
 Para $0\le x\le y$, aumentar $x$ acercándolo a $y$ no puede disminuir $f_b(x,y)$. Si $x<1$, esto se sigue de $y\sqrt{1-x^2}\ge x\sqrt{1-y^2}$ y $b\le1$. El caso extremo se obtiene por continuidad. Para ver que $U_s$ es no decreciente, supongamos que $x'\ge x$. Si $x'<U_s(x)$, entonces $U_s(x)$ sigue siendo factible desde $x'$. Si $x'\ge U_s(x)$, se tiene $U_s(x')\ge x'\ge U_s(x)$ porque $f_b(x',x')\ge b$. Por inducción, $g_i$ es la mayor amplitud alcanzable en la capa $i$. La condición final de (2.2) demuestra el criterio. $\square$
 
 ![Una recta corta el cuarto de circunferencia unitaria en dos puntos. El arco grueso entre ambos es factible. La coordenada horizontal de su extremo derecho es 24/25.](figures/one-step-feasibility_es.svg)
 
-*Figura 1.* Un paso de la Proposición 3.2. Para $b=3/4$, $x=3/5$ y $s=93/125$, la desigualdad del enlace sobre $y^2+v^2=1$ es $y+v\ge31/25$. La recta corta el cuarto de circunferencia en $(7/25,24/25)$ y $(24/25,7/25)$. La mayor amplitud factible en el paso siguiente es la coordenada horizontal del segundo punto, $U_s(x)=24/25$.
+*Figura 2.* Un paso de la Proposición 3.2. Para $b=3/4$, $x=3/5$ y $s=93/125$, la desigualdad del enlace sobre $y^2+v^2=1$ es $y+v\ge31/25$. La recta corta el cuarto de circunferencia en $(7/25,24/25)$ y $(24/25,7/25)$. La mayor amplitud factible en el paso siguiente es la coordenada horizontal del segundo punto, $U_s(x)=24/25$.
 
 La Proposición 3.2 proporciona un método de bisección para calcular $F_r(t)$ en el intervalo de pendientes $[b/(1+b),b]$. En cada punto medio $s$, el criterio calcula $g_0,\ldots,g_{r-1}$ y conserva la mitad superior si $g_{r-1}\ge s$, o la inferior en caso contrario. Por la convexidad de (2.1), las pendientes factibles forman un intervalo. La evaluación de $1+1/s$ en sus dos extremos positivos da cotas para $F_r(t)$.
 
@@ -539,3 +546,5 @@ ChatGPT/Codex (OpenAI) colaboró en el desarrollo y la revisión de los argument
 [10] J. P. Traverso Gianini. *Lovász’s bound on the Shannon capacity*. Registro Palomar, entrada PALOMAR-2026-10-21-000003, versión 1. [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000003&version=1)
 
 [11] J. Mu. *LovaszTheta*. Biblioteca de Lean, revisión `37019ec`. [GitHub](https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df)
+
+[12] J. Mycielski. Sur le coloriage des graphs. *Colloquium Mathematicum* **3** (1955), 161–162. [10.4064/cm-3-2-161-162](https://doi.org/10.4064/cm-3-2-161-162)

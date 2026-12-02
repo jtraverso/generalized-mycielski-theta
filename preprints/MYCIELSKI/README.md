@@ -4,7 +4,7 @@ The [publication index](../../README.md) links to the English and Spanish manusc
 
 | Directory | Contents |
 | --- | --- |
-| [01_manuscript](01_manuscript) | Manuscripts and the quarter-circle diagram |
+| [01_manuscript](01_manuscript) | Manuscripts, the pentagon construction and the quarter-circle diagram |
 | [02_validation](02_validation) | Mathematical and editorial review, bibliography review, Lean build and axiom records |
 | [03_reproducibility](03_reproducibility) | Full-graph optimization, two-block optimization, scalar recurrence and exact checks |
 | [04_integrity](04_integrity) | SHA-256 manifest of this preprint |

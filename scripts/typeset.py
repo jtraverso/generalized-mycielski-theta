@@ -32,7 +32,7 @@ def frontmatter(title, author, meta, lang):
     lines = [latex(affiliation.strip())]
     for label, url in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", contacts):
         lines.append(r"\href{" + url + "}{" + label.replace("ORCID ", "ORCID: ") + "}")
-    edition, doi = [line.strip(" *") for line in meta.splitlines()]
+    edition, doi, repository = [line.strip(" *") for line in meta.splitlines()]
     title = latex(title.removeprefix("# "))
     pdf_title = title.replace("``", "“").replace("''", "”")
     return "\n".join([
@@ -40,7 +40,7 @@ def frontmatter(title, author, meta, lang):
         + ("en-US" if lang == "en" else "es-CL") + "},colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}",
         r"\title{" + title + r"}\author{" + name + r"\\\small " + r"\\\small ".join(lines)
         + r"}\date{}\begin{document}\raggedbottom\maketitle",
-        r"\begin{center}\textbf{" + latex(edition).replace(" · ", " --- ") + r"}\\" + latex(doi) + r"\end{center}",
+        r"\begin{center}\textbf{" + latex(edition).replace(" · ", " --- ") + r"}\\" + latex(doi) + r"\\" + latex(repository) + r"\end{center}",
     ])
 
 
@@ -71,7 +71,8 @@ def make_source(path):
     title, byline, meta, body = path.read_text(encoding="utf8").strip().split("\n\n", 3)
     preamble=(LAYOUT/f"series_{lang}.tex").read_text(encoding="utf8")
     content = format_tables(latex(body))
-    image = re.compile(r"\\includesvg\{(.*?)\.svg\}\n\n(\\emph\{Fig[^\n]+)")
+    image = re.compile(r"^(?:\\pandocbounded\{)?\\includesvg(?:\[keepaspectratio\])?"
+                       r"\{([^{}]+)\.svg\}\}?\n\n(\\emph\{Fig[^\n]+)", re.M)
     content = image.sub(lambda m: "\n".join([
         r"\begin{figure}[H]\centering",
         r"\includegraphics[width=.53\linewidth]{" + m[1] + ".pdf}",
@@ -108,7 +109,7 @@ def build(path):
             "Overfull", "Missing character:", "undefined references", "undefined citations"))]
         if diagnostics:
             raise RuntimeError(f"{tex.name}\n"+"\n".join(diagnostics))
-        tex.write_text(source, encoding="utf8")
+        tex.write_text(source, encoding="utf8", newline="\n")
         shutil.copyfile(work/tex.with_suffix(".pdf").name,path.with_suffix(".pdf"))
         print(path.with_suffix(".pdf").name, hashlib.sha256(path.with_suffix(".pdf").read_bytes()).hexdigest(),flush=True)
 

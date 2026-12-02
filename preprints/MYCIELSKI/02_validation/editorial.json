@@ -1,12 +1,12 @@
 {
-  "scope": "Markdown–TeX formula comparison and bilingual source alignment. Verification of PDF cover, version and DOI placeholder, hyperlinks, bookmarks, printed equation numbers, vector figure, A4 geometry, series typography, page numbers, and page-edge clipping.",
+  "scope": "Markdown–TeX formula comparison and bilingual source alignment. Verification of PDF cover, version and indexed DOI, hyperlinks, bookmarks, printed equation numbers, vector figure, A4 geometry, series typography, page numbers, and page-edge clipping.",
   "language_pairs": {
     "manuscripts": {
       "paragraphs_per_language": [
-        195,
-        195
+        199,
+        199
       ],
-      "formula_occurrences": 621,
+      "formula_occurrences": 627,
       "errors": []
     },
     "companions": {
@@ -21,33 +21,33 @@
   "editions": [
     {
       "filename": "mycielski_theta_en.pdf",
-      "sha256": "ee162a9ef947404b16ebfb7556ad51ca036d8194ca07b578a5835c3b8e3c4ea0",
-      "pages": 14,
+      "sha256": "2d79261dd630e671bbe68ddfb7aee5e5731d31cabb0b1ba2be495e25b6614910",
+      "pages": 15,
       "format": "A4 portrait",
       "regular_body_font": "LMRoman10-Regular",
       "regular_body_point_size_bp": 10.909,
-      "body_characters_in_regular_series_font": 24080,
+      "body_characters_in_regular_series_font": 21503,
       "median_text_edges_bp": [
-        71.45,
+        71.44,
         525.4
       ],
-      "cover_doi": "xxxx",
+      "cover_doi": "10.5281/zenodo.24749843",
       "document_language": "en-US",
       "bookmarks": 16,
       "display_math": 46,
-      "inline_math": 575,
+      "inline_math": 581,
       "equation_labels_at_right_margin": {
         "2.1": [
-          2
+          3
         ],
         "2.2": [
           5
         ],
         "3.1": [
-          6
+          7
         ],
         "3.2": [
-          6
+          7
         ],
         "3.3": [
           7
@@ -62,10 +62,10 @@
           9
         ],
         "4.2": [
-          9
+          10
         ],
         "4.3": [
-          9
+          10
         ],
         "4.4": [
           10
@@ -87,8 +87,11 @@
         "https://doi.org/10.1109/TIT.2024.3394775",
         "https://doi.org/10.1109/TIT.2026.3716065",
         "https://doi.org/10.1145/274787.274791",
+        "https://doi.org/10.4064/cm-3-2-161-162",
+        "https://doi.org/10.5281/zenodo.24749843",
         "https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df",
         "https://github.com/jtraverso/certo-math/tree/df0ec25178a6a5fd4a26a815d05042503820aa54",
+        "https://github.com/jtraverso/generalized-mycielski-theta",
         "https://github.com/jtraverso/generalized-mycielski-theta/blob/main/preprints/MYCIELSKI/05_formalization/companion_en.pdf",
         "https://orcid.org/0009-0003-6068-4096",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000009&version=2",
@@ -99,14 +102,18 @@
       "local_link_targets": [],
       "embedded_vector_figures": [
         {
-          "page": 7,
+          "page": 1,
+          "embedded_vector_source": "mycielski-pentagon.pdf"
+        },
+        {
+          "page": 8,
           "embedded_vector_source": "one-step-feasibility.pdf"
         }
       ],
       "page_layout": [
         {
           "page": 1,
-          "body_text_tokens": 502,
+          "body_text_tokens": 356,
           "ink_bbox_points_at_72_dpi": [
             72,
             115,
@@ -116,7 +123,7 @@
         },
         {
           "page": 2,
-          "body_text_tokens": 554,
+          "body_text_tokens": 664,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -126,7 +133,17 @@
         },
         {
           "page": 3,
-          "body_text_tokens": 555,
+          "body_text_tokens": 567,
+          "ink_bbox_points_at_72_dpi": [
+            72,
+            85,
+            524,
+            800
+          ]
+        },
+        {
+          "page": 4,
+          "body_text_tokens": 482,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -135,48 +152,48 @@
           ]
         },
         {
-          "page": 4,
-          "body_text_tokens": 461,
-          "ink_bbox_points_at_72_dpi": [
-            72,
-            75,
-            524,
-            800
-          ]
-        },
-        {
           "page": 5,
-          "body_text_tokens": 502,
+          "body_text_tokens": 448,
           "ink_bbox_points_at_72_dpi": [
             72,
-            75,
+            85,
             524,
             800
           ]
         },
         {
           "page": 6,
-          "body_text_tokens": 543,
+          "body_text_tokens": 530,
           "ink_bbox_points_at_72_dpi": [
             72,
-            74,
+            75,
             525,
             800
           ]
         },
         {
           "page": 7,
-          "body_text_tokens": 442,
+          "body_text_tokens": 474,
           "ink_bbox_points_at_72_dpi": [
             72,
-            75,
+            74,
             524,
             800
           ]
         },
         {
           "page": 8,
-          "body_text_tokens": 548,
+          "body_text_tokens": 364,
+          "ink_bbox_points_at_72_dpi": [
+            72,
+            79,
+            524,
+            800
+          ]
+        },
+        {
+          "page": 9,
+          "body_text_tokens": 595,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -185,8 +202,8 @@
           ]
         },
         {
-          "page": 9,
-          "body_text_tokens": 492,
+          "page": 10,
+          "body_text_tokens": 446,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -195,28 +212,18 @@
           ]
         },
         {
-          "page": 10,
-          "body_text_tokens": 470,
-          "ink_bbox_points_at_72_dpi": [
-            72,
-            74,
-            524,
-            800
-          ]
-        },
-        {
           "page": 11,
-          "body_text_tokens": 440,
+          "body_text_tokens": 458,
           "ink_bbox_points_at_72_dpi": [
             72,
-            74,
+            75,
             524,
             800
           ]
         },
         {
           "page": 12,
-          "body_text_tokens": 386,
+          "body_text_tokens": 408,
           "ink_bbox_points_at_72_dpi": [
             72,
             84,
@@ -226,7 +233,7 @@
         },
         {
           "page": 13,
-          "body_text_tokens": 489,
+          "body_text_tokens": 436,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -236,7 +243,17 @@
         },
         {
           "page": 14,
-          "body_text_tokens": 275,
+          "body_text_tokens": 472,
+          "ink_bbox_points_at_72_dpi": [
+            72,
+            75,
+            525,
+            800
+          ]
+        },
+        {
+          "page": 15,
+          "body_text_tokens": 73,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -249,24 +266,24 @@
     },
     {
       "filename": "mycielski_theta_es.pdf",
-      "sha256": "72e7aee880a5a5922e237d22ed14cb032897551b69d14d80a4bda920cde088ba",
+      "sha256": "a8ec26d3ed92f7fa913877a17b69361257048093954e685f24db3fcbeba499ff",
       "pages": 15,
       "format": "A4 portrait",
       "regular_body_font": "LMRoman10-Regular",
       "regular_body_point_size_bp": 10.909,
-      "body_characters_in_regular_series_font": 27616,
+      "body_characters_in_regular_series_font": 24702,
       "median_text_edges_bp": [
         71.57,
         525.4
       ],
-      "cover_doi": "xxxx",
+      "cover_doi": "10.5281/zenodo.24749843",
       "document_language": "es-CL",
       "bookmarks": 16,
       "display_math": 46,
-      "inline_math": 575,
+      "inline_math": 581,
       "equation_labels_at_right_margin": {
         "2.1": [
-          2
+          3
         ],
         "2.2": [
           5
@@ -288,7 +305,7 @@
           11
         ],
         "4.1": [
-          9
+          10
         ],
         "4.2": [
           10
@@ -316,8 +333,11 @@
         "https://doi.org/10.1109/TIT.2024.3394775",
         "https://doi.org/10.1109/TIT.2026.3716065",
         "https://doi.org/10.1145/274787.274791",
+        "https://doi.org/10.4064/cm-3-2-161-162",
+        "https://doi.org/10.5281/zenodo.24749843",
         "https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df",
         "https://github.com/jtraverso/certo-math/tree/df0ec25178a6a5fd4a26a815d05042503820aa54",
+        "https://github.com/jtraverso/generalized-mycielski-theta",
         "https://github.com/jtraverso/generalized-mycielski-theta/blob/main/preprints/MYCIELSKI/05_formalization/companion_es.pdf",
         "https://orcid.org/0009-0003-6068-4096",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000009&version=2",
@@ -328,6 +348,10 @@
       "local_link_targets": [],
       "embedded_vector_figures": [
         {
+          "page": 1,
+          "embedded_vector_source": "mycielski-pentagon.pdf"
+        },
+        {
           "page": 8,
           "embedded_vector_source": "one-step-feasibility_es.pdf"
         }
@@ -335,7 +359,7 @@
       "page_layout": [
         {
           "page": 1,
-          "body_text_tokens": 498,
+          "body_text_tokens": 375,
           "ink_bbox_points_at_72_dpi": [
             72,
             115,
@@ -345,7 +369,7 @@
         },
         {
           "page": 2,
-          "body_text_tokens": 604,
+          "body_text_tokens": 681,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -355,37 +379,37 @@
         },
         {
           "page": 3,
-          "body_text_tokens": 576,
+          "body_text_tokens": 570,
           "ink_bbox_points_at_72_dpi": [
             72,
-            75,
-            525,
+            74,
+            524,
             800
           ]
         },
         {
           "page": 4,
-          "body_text_tokens": 495,
+          "body_text_tokens": 520,
           "ink_bbox_points_at_72_dpi": [
             72,
-            75,
+            72,
             525,
             800
           ]
         },
         {
           "page": 5,
-          "body_text_tokens": 486,
+          "body_text_tokens": 477,
           "ink_bbox_points_at_72_dpi": [
             72,
-            85,
+            75,
             525,
             800
           ]
         },
         {
           "page": 6,
-          "body_text_tokens": 582,
+          "body_text_tokens": 584,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -395,27 +419,27 @@
         },
         {
           "page": 7,
-          "body_text_tokens": 500,
+          "body_text_tokens": 554,
           "ink_bbox_points_at_72_dpi": [
             72,
-            74,
+            75,
             524,
             800
           ]
         },
         {
           "page": 8,
-          "body_text_tokens": 383,
+          "body_text_tokens": 398,
           "ink_bbox_points_at_72_dpi": [
             72,
-            78,
-            524,
+            75,
+            523,
             800
           ]
         },
         {
           "page": 9,
-          "body_text_tokens": 595,
+          "body_text_tokens": 596,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -425,17 +449,7 @@
         },
         {
           "page": 10,
-          "body_text_tokens": 525,
-          "ink_bbox_points_at_72_dpi": [
-            72,
-            73,
-            525,
-            800
-          ]
-        },
-        {
-          "page": 11,
-          "body_text_tokens": 476,
+          "body_text_tokens": 492,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -444,8 +458,18 @@
           ]
         },
         {
+          "page": 11,
+          "body_text_tokens": 495,
+          "ink_bbox_points_at_72_dpi": [
+            72,
+            75,
+            525,
+            800
+          ]
+        },
+        {
           "page": 12,
-          "body_text_tokens": 419,
+          "body_text_tokens": 477,
           "ink_bbox_points_at_72_dpi": [
             72,
             74,
@@ -455,30 +479,30 @@
         },
         {
           "page": 13,
-          "body_text_tokens": 410,
+          "body_text_tokens": 384,
           "ink_bbox_points_at_72_dpi": [
             72,
-            74,
+            75,
             524,
             800
           ]
         },
         {
           "page": 14,
-          "body_text_tokens": 511,
+          "body_text_tokens": 543,
           "ink_bbox_points_at_72_dpi": [
             72,
-            74,
+            75,
             525,
             800
           ]
         },
         {
           "page": 15,
-          "body_text_tokens": 249,
+          "body_text_tokens": 292,
           "ink_bbox_points_at_72_dpi": [
             72,
-            74,
+            75,
             525,
             800
           ]
@@ -488,24 +512,26 @@
     },
     {
       "filename": "companion_en.pdf",
-      "sha256": "2136e50ad75e12ab59fbd7803f3d30189900e2d2c3b630287fc24dc7a23fef23",
+      "sha256": "eea7650cb5e73395149ef1995c5926b316a0c6069fb5534d0de307953dd4da33",
       "pages": 3,
       "format": "A4 portrait",
       "regular_body_font": "LMRoman10-Regular",
       "regular_body_point_size_bp": 10.909,
-      "body_characters_in_regular_series_font": 4066,
+      "body_characters_in_regular_series_font": 3668,
       "median_text_edges_bp": [
         71.61,
         525.4
       ],
-      "cover_doi": "xxxx",
+      "cover_doi": "10.5281/zenodo.24749843",
       "document_language": "en-US",
       "bookmarks": 5,
       "display_math": 0,
       "inline_math": 19,
       "equation_labels_at_right_margin": {},
       "expected_external_links_verified": [
+        "https://doi.org/10.5281/zenodo.24749843",
         "https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df",
+        "https://github.com/jtraverso/generalized-mycielski-theta",
         "https://orcid.org/0009-0003-6068-4096",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000009&version=2",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000003&version=1",
@@ -516,7 +542,7 @@
       "page_layout": [
         {
           "page": 1,
-          "body_text_tokens": 391,
+          "body_text_tokens": 373,
           "ink_bbox_points_at_72_dpi": [
             72,
             115,
@@ -526,7 +552,7 @@
         },
         {
           "page": 2,
-          "body_text_tokens": 263,
+          "body_text_tokens": 284,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,
@@ -549,24 +575,26 @@
     },
     {
       "filename": "companion_es.pdf",
-      "sha256": "a02cb73dcb4725270dc44e591f1f22ab5048b9caf1bdd2f81bfcbbab131db388",
+      "sha256": "3ec7302fbcc61bf55d31ba208337573aedabb1ff924c6ab678a2993ef38466be",
       "pages": 3,
       "format": "A4 portrait",
       "regular_body_font": "LMRoman10-Regular",
       "regular_body_point_size_bp": 10.909,
-      "body_characters_in_regular_series_font": 4958,
+      "body_characters_in_regular_series_font": 4502,
       "median_text_edges_bp": [
         71.72,
         525.41
       ],
-      "cover_doi": "xxxx",
+      "cover_doi": "10.5281/zenodo.24749843",
       "document_language": "es-CL",
       "bookmarks": 5,
       "display_math": 0,
       "inline_math": 19,
       "equation_labels_at_right_margin": {},
       "expected_external_links_verified": [
+        "https://doi.org/10.5281/zenodo.24749843",
         "https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df",
+        "https://github.com/jtraverso/generalized-mycielski-theta",
         "https://orcid.org/0009-0003-6068-4096",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000009&version=2",
         "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000003&version=1",
@@ -577,7 +605,7 @@
       "page_layout": [
         {
           "page": 1,
-          "body_text_tokens": 431,
+          "body_text_tokens": 418,
           "ink_bbox_points_at_72_dpi": [
             72,
             115,
@@ -587,7 +615,7 @@
         },
         {
           "page": 2,
-          "body_text_tokens": 324,
+          "body_text_tokens": 342,
           "ink_bbox_points_at_72_dpi": [
             72,
             75,

@@ -1,0 +1,8 @@
+certo-math==0.40.0
+cvxpy==1.9.4
+clarabel==0.11.1
+scs==3.3.2
+numpy==2.3.5
+scipy==1.17.0
+sympy==1.14.0
+mpmath==1.3.0

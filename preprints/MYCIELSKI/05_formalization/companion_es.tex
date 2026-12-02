@@ -1,0 +1,83 @@
+% Adapted from the author's public Erdos Paper IV v1.23 series_template.tex.
+% Layout provenance is recorded in 02_validation; the Markdown is semantic authority.
+\documentclass[spanish,11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{microtype,parskip}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{xcolor,xurl}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{-\maxdimen}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcounter{none}
+\AtBeginEnvironment{longtable}{\Needspace{8\baselineskip}\small}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{6\baselineskip}}{}{}
+\urlstyle{same}
+
+\usepackage{graphicx}
+\providecommand{\pandocbounded}[1]{#1}
+
+\usepackage{float}
+
+\hypersetup{pdfauthor={Juan Pablo Traverso Gianini},pdftitle={El número theta de Lovász de los grafos de Mycielski generalizados: suplemento formal en Lean},pdflang={es-CL},colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\title{El número theta de Lovász de los grafos de Mycielski generalizados: suplemento formal en Lean}\author{Juan Pablo Traverso Gianini\\\small Investigador independiente, Santiago, Chile\\\small \href{mailto:jtraverso@gmail.com}{jtraverso@gmail.com}\\\small \href{https://orcid.org/0009-0003-6068-4096}{ORCID: 0009-0003-6068-4096}}\date{}\begin{document}\raggedbottom\maketitle
+\begin{center}\textbf{Suplemento formal --- Preprint 1.0 --- 2 de diciembre de 2026}\\DOI xxxx\end{center}
+\subsection{Resumen}\label{resumen}
+
+Este suplemento relaciona los dos teoremas de transformación para grafos de Mycielski generalizados con sus declaraciones en Lean. Seguimos la prueba desde las coloraciones del grafo hasta las dos matrices por capas, identificamos los resultados sobre las coloraciones óptimas y su dependencia respecto de la altura, e indicamos cómo recompilar las fuentes de esta versión.
+
+\subsection{1. Los enunciados sobre grafos}\label{1-los-enunciados-sobre-grafos}
+
+Sea \(G\) un grafo simple finito no vacío y sea \(r\) un entero positivo. En Lean, \texttt{generalized\allowbreak{}Graph\ r\ G} tiene \(r\) capas y un ápice. La construcción ordinaria de Mycielski corresponde a \(r=2\). La expresión \texttt{Lovasz\allowbreak{}Theta.\allowbreak{}theta\ G\textsuperscript{c}} denota el número theta de Lovász del complemento de \(G\). El otro parámetro, \texttt{vector\allowbreak{}Chromatic\ G}, usa una desigualdad débil en las aristas. Para grafos con alguna arista, \texttt{vector\allowbreak{}Chromatic\_\allowbreak{}is\allowbreak{}Least\_\allowbreak{}vectors} en \texttt{Weak\allowbreak{}Lift.\allowbreak{}lean} lo identifica como el menor valor que admite una coloración por vectores unitarios. En grafos sin aristas vale uno.
+
+Las dos identidades del Teorema 1.1 son \texttt{theta\_\allowbreak{}eq\_\allowbreak{}cone\allowbreak{}Transform} y \texttt{vector\allowbreak{}Chromatic\_\allowbreak{}eq\_\allowbreak{}cone\allowbreak{}Transform} en \texttt{Weak\allowbreak{}Transform.\allowbreak{}lean}. Cada una aplica la misma función real \texttt{cone\allowbreak{}Transform\ r} a su respectivo parámetro de entrada. Así, valores iguales en la base dan valores iguales en el cono, lo que responde a la pregunta 2 de Csonka y Simonyi para el número theta complementario. El dominio real del artículo es \(\{1\}\cup[2,\infty)\). Si el parámetro de la base vale uno, el valor del cono es dos. Para cada entrada real \(t\ge2\), la existencia del máximo escalar se demuestra en \texttt{real\_\allowbreak{}scalar\_\allowbreak{}optimum}, en \texttt{Scalar\allowbreak{}Domain.\allowbreak{}lean}.
+
+\subsection{2. De las coloraciones del grafo a las matrices por capas}\label{2-de-las-coloraciones-del-grafo-a-las-matrices-por-capas}
+
+Para un grafo con alguna arista, pongamos \(b=1/(t-1)\), donde \(t\) es el parámetro de la base. En una coloración estricta, el producto interior en cada arista es igual al opuesto de la pendiente. En una coloración débil, el opuesto de la pendiente es una cota superior. La implicación inversa de la fórmula de dos bloques utiliza certificados distintos para las dos convenciones.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Coloraciones estrictas.} \texttt{exists\_\allowbreak{}theta\_\allowbreak{}kernel} en \texttt{Duality.\allowbreak{}lean} obtiene los núcleos de compresión semidefinidos positivos a partir de matrices óptimas para los programas primal y dual de theta. \texttt{Graph\allowbreak{}Pair.\allowbreak{}to\allowbreak{}Blocks} en \texttt{Cone\allowbreak{}Blocks.\allowbreak{}lean} comprime una coloración del cono en dos matrices indexadas por sus capas y su ápice. La fila y la columna del ápice en la segunda matriz son nulas. La declaración que caracteriza la mayor pendiente positiva factible es \texttt{cone\_\allowbreak{}sdp\_\allowbreak{}optimum} en \texttt{SDPOptimum.\allowbreak{}lean}.
+\item
+  \textbf{Coloraciones débiles.} \texttt{exists\_\allowbreak{}weak\_\allowbreak{}kernel} en \texttt{Weak\allowbreak{}Dual\allowbreak{}Kernel.\allowbreak{}lean} obtiene pesos cuyos términos en las aristas tienen el signo necesario para sumar desigualdades. \texttt{Weak\allowbreak{}Graph\allowbreak{}Pair.\allowbreak{}to\allowbreak{}Scalar} en \texttt{Weak\allowbreak{}Compression.\allowbreak{}lean} extrae amplitudes escalares de una coloración débil. Para reconstruir una coloración del grafo se usan coeficientes no negativos en los productos interiores de las aristas de la base. Aquí interviene el sentido de la desigualdad débil en la prueba formal.
+\end{itemize}
+
+La equivalencia entre las restricciones escalares y matriciales para una pendiente dada es \texttt{scalar\allowbreak{}Path\_\allowbreak{}iff\_\allowbreak{}blocks} en \texttt{Scalar\allowbreak{}Blocks.\allowbreak{}lean}. Para \(0\le s\le b\), \texttt{scalar\_\allowbreak{}path\_\allowbreak{}iff\_\allowbreak{}greedy} en \texttt{Angle\allowbreak{}Iteration.\allowbreak{}lean} decide la factibilidad escalar mediante \(r-1\) aplicaciones de la fórmula de la mayor amplitud alcanzable en un paso y una comparación final con \(s\).
+
+\subsection{3. Coloraciones óptimas y valores exactos}\label{3-coloraciones-uxf3ptimas-y-valores-exactos}
+
+La existencia de un óptimo en el que ambos bloques tienen rango uno se demuestra en \texttt{exists\_\allowbreak{}rank\_\allowbreak{}one\_\allowbreak{}optimum}, en \texttt{Optimal\allowbreak{}Rank.\allowbreak{}lean}. La recurrencia óptima es \texttt{exists\_\allowbreak{}optimal\_\allowbreak{}recurrence} en \texttt{Layer\allowbreak{}Recurrence.\allowbreak{}lean}. Dada una coloración óptima de un grafo base con alguna arista en \(d\) coordenadas, \texttt{optimal\_\allowbreak{}color\_\allowbreak{}add\_\allowbreak{}coordinate} en \texttt{Angle\allowbreak{}Optimal.\allowbreak{}lean} y \texttt{weak\_\allowbreak{}optimal\_\allowbreak{}add\_\allowbreak{}coordinate} en \texttt{Transform\allowbreak{}Rates.\allowbreak{}lean} producen una coloración de su cono con la pendiente óptima, estricta o débil según corresponda, en \(d+1\) coordenadas.
+
+En altura tres, \texttt{exists\allowbreak{}Unique\_\allowbreak{}admissible\_\allowbreak{}sextic} en \texttt{General\allowbreak{}Unique.\allowbreak{}lean} demuestra la unicidad de la raíz en el intervalo indicado. En ese intervalo son equivalentes la ecuación polinómica y la ecuación con radicales. La identificación con la transformada para cada real \(k=t-1\ge1\) es \texttt{cone\allowbreak{}Transform\_\allowbreak{}three\_\allowbreak{}of\_\allowbreak{}root} en \texttt{Real\allowbreak{}Three.\allowbreak{}lean}. Para el valor inicial tres, \texttt{theta\_\allowbreak{}three\_\allowbreak{}at\_\allowbreak{}three} en \texttt{Input\allowbreak{}Three.\allowbreak{}lean} da los dos extremos racionales exactos de (4.5).
+
+Para el valor inicial dos, \texttt{cone\allowbreak{}Transform\_\allowbreak{}at\_\allowbreak{}two} y \texttt{cone\allowbreak{}Transform\_\allowbreak{}at\_\allowbreak{}two\_\allowbreak{}asymptotic} en \texttt{Transform\allowbreak{}Rates.\allowbreak{}lean} dan la fórmula del ciclo impar y su término asintótico principal. Para cada \(t>2\) fijo, \texttt{cone\allowbreak{}Transform\_\allowbreak{}exponential\_\allowbreak{}rate} en \texttt{Exponential\allowbreak{}Transform.\allowbreak{}lean} da cotas inferior y superior explícitas, ambas múltiplos positivos de \((t-1+\sqrt{t(t-2)})^{-2r}\). La Sección 5.1 pregunta por las entradas variables \(t=2+\lambda/r^2\) con \(\lambda>0\) fijo. Este límite queda abierto en el artículo.
+
+\clearpage
+\subsection{4. Reproducción de la verificación}\label{4-reproducciuxf3n-de-la-verificaciuxf3n}
+
+La comparación de este artículo parte de dos formalizaciones del autor en Palomar. Una desarrolla la construcción ordinaria de Mycielski y la otra, la cota de Lovász para el pentágono. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000009&version=2}{Construcción de Mycielski} · \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000003&version=1}{Cota para el pentágono}
+
+La definición de \texttt{generalized\allowbreak{}Graph} se encuentra en el archivo \texttt{Lift.\allowbreak{}lean} de este proyecto. Para el número theta complementario se importa \texttt{Lovasz\allowbreak{}Theta.\allowbreak{}Duality}, de la biblioteca de Jinshan Mu. Las pruebas utilizan las declaraciones \texttt{exists\_\allowbreak{}dual\_\allowbreak{}certificate}, \texttt{exists\_\allowbreak{}theta\_\allowbreak{}maximizer} y \texttt{theta\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}majorant}. La versión de la biblioteca está fijada en la revisión con la que se compilaron las pruebas. \href{https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df}{LovaszTheta}
+
+Las fuentes de las demostraciones quedaron fijadas en la revisión \texttt{e0371067\allowbreak{}f9fd1c2c\allowbreak{}cc985793\allowbreak{}4827372a\allowbreak{}53e51190}. Su código es idéntico en la revisión compilada y auditada \texttt{8a781fac\allowbreak{}cbf49f18\allowbreak{}6f996f22\allowbreak{}ce3df9a9\allowbreak{}ab4b7ab3}. Esta última añade a \texttt{Audit.\allowbreak{}lean} una consulta directa sobre la fórmula exacta en la entrada dos, con lo que la auditoría abarca 76 declaraciones. El proyecto usa Lean 4.36.0, Mathlib en la revisión \texttt{fc4f59e5\allowbreak{}77feb1a4\allowbreak{}956671bc\allowbreak{}04ac18aa\allowbreak{}af8cd842} y el proyecto LovaszTheta de Jinshan Mu en la revisión \texttt{37019ecf\allowbreak{}a2c34ce2\allowbreak{}2c8a9fe9\allowbreak{}f54e97ef\allowbreak{}b01c71df}.
+
+Descomprima \texttt{mycielski-theta-lean-v1.\allowbreak{}0.\allowbreak{}zip} y abra el directorio que contiene \texttt{reproduce.\allowbreak{}py}. La comprobación completa requiere Python 3.11 o posterior, Git, Elan y acceso a la red en la primera compilación. Ejecute el siguiente comando.
+
+\begin{verbatim}
+python3 reproduce.py
+\end{verbatim}
+
+El programa comprueba los archivos fuente y las revisiones de las diez dependencias, compila el módulo de dualidad externo y los 48 módulos de biblioteca del proyecto, y ejecuta las 76 consultas de axiomas. Entre las dependencias lógicas de las 76 declaraciones, la auditoría registrada solo encontró los axiomas estándar de Lean \texttt{propext}, \texttt{Classical.\allowbreak{}choice} y \texttt{Quot.\allowbreak{}sound}. El archivo comprimido contiene la salida verificada en \texttt{validation/\allowbreak{}checking-axioms.\allowbreak{}log}. Para comprobar el inventario de fuentes y las revisiones fijadas sin ejecutar Lean, utilice \texttt{python3\ reproduce.\allowbreak{}py\ -\/\allowbreak{}-source-only}.
+\end{document}

@@ -1,0 +1,18 @@
+{
+  "archive": "mycielski-theta-lean-v1.0.zip",
+  "bytes": 104909,
+  "deterministic_zip_construction": true,
+  "extracted_axiom_output_test": [
+    "52 frozen project files, 48 build targets, 10 dependency revisions, and 76 axiom queries verified.",
+    "76 declarations passed the axiom audit."
+  ],
+  "extracted_source_test": [
+    "52 frozen project files, 48 build targets, 10 dependency revisions, and 76 axiom queries verified."
+  ],
+  "fresh_extraction_file_by_file_identity": "pass",
+  "full_lean_build_and_live_axiom_query_location": "GitHub Actions job 143387730164 on the same 52 byte-identified project source files",
+  "relative_document_links": "pass",
+  "sha256": "a4f6d11a5229535ca93f2358f0ccd3cd5e977f4942817a33663298829ff0cb93",
+  "zip_crc_check": "pass",
+  "zip_members": 62
+}

@@ -1,0 +1,73 @@
+{
+  "identities": {
+    "P1_factorization": "zero residual",
+    "K2_cubic_substitution": "zero residual",
+    "K3_output_polynomial_substitution": "zero residual",
+    "equation_4.4": [
+      "radicand",
+      "left rational factor",
+      "right rational factor",
+      "cleared signed residual = -k(k+h+1) P_k(h)"
+    ],
+    "height_three_optimal_amplitudes": "both squared internal link residuals vanish",
+    "equation_5.1": "cleared identity has zero residual"
+  },
+  "horner": [
+    {
+      "n": "30047352591985448115",
+      "D": "10000000000000000000",
+      "H6": "18154055847582386598569275537984751759231101246586244010140320357919082072131469973506725510765625",
+      "divisor": "10^95",
+      "quotient": 181,
+      "remainder": "54055847582386598569275537984751759231101246586244010140320357919082072131469973506725510765625"
+    },
+    {
+      "n": "30047352591985448116",
+      "D": "10000000000000000000",
+      "H6": "-3082540750486081206011337498209676741136332398578218022691760486152950200582311723967715527389184",
+      "divisor": "10^95",
+      "quotient": -31,
+      "remainder": "17459249513918793988662501790323258863667601421781977308239513847049799417688276032284472610816"
+    }
+  ],
+  "examples": {
+    "weak_slope": "47/169",
+    "amplitude_table": [
+      [
+        "-1/2",
+        "1/2",
+        "2/5",
+        "3/5"
+      ],
+      [
+        "-47/169",
+        "97/169",
+        "3/5",
+        "3/5"
+      ]
+    ],
+    "lifted_weak_colorings": 2,
+    "unit_vectors_per_coloring": 10,
+    "edges_per_coloring": 18,
+    "figure_1": {
+      "K": "3/5",
+      "line_intercept": "31/25",
+      "endpoints": [
+        [
+          "7/25",
+          "24/25"
+        ],
+        [
+          "24/25",
+          "7/25"
+        ]
+      ],
+      "maximum": "24/25"
+    }
+  },
+  "certo_polynomial_certificates": {
+    "left": "R(z) >= 10^-18 from 3 to the lower endpoint",
+    "right": "R(z) <= -10^-18 from the upper endpoint to 13/4",
+    "decreasing": "R'(z) <= -1 on [3,13/4]"
+  }
+}

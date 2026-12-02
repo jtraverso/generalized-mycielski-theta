@@ -1,0 +1,31 @@
+{
+  "certo_version": "0.40.0",
+  "graph_programs": 60,
+  "matrices_verified_by_exact_inertia": 120,
+  "regenerated_or_replayed_cli_certificates": 44,
+  "separation_graph": "Circ16",
+  "separated_heights": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "K2_exact_cycle_checks": 8,
+  "K3_height3_raw_brackets_contain_root_bracket": 2,
+  "max_enclosure_width": 1.0674407481404357e-05,
+  "max_full_vs_scalar": 2.219816972903743e-06,
+  "max_layer_vs_scalar": 3.644471391339721e-09,
+  "polynomial_checks": {
+    "K3_height3_endpoint_signs": [
+      1,
+      -1
+    ],
+    "K3_height3_roots_in_interval": 1,
+    "K3_height3_interval": [
+      "6009470518397089623/2000000000000000000",
+      "7511838147996362029/2500000000000000000"
+    ],
+    "K2_height3_Chebyshev_identity": true
+  }
+}

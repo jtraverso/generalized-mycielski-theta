@@ -1,0 +1,21 @@
+{
+  "decimal_working_precision": 220,
+  "interior_pairs": 200,
+  "endpoint_pairs": 40,
+  "total_rows": 240,
+  "heights": [
+    1,
+    40
+  ],
+  "interior_inputs": [
+    "2.001",
+    "2.1",
+    "3",
+    "5",
+    "20"
+  ],
+  "closed_height_two_comparisons": 6,
+  "largest_absolute_height_two_discrepancy": "6.530724045765e-48",
+  "endpoint_ratio_height_40": "0.9760728361934653160131",
+  "largest_input_height_40_increment": "6.310467029280579229418646067132491078643e-124"
+}

@@ -1,0 +1,20 @@
+{
+  "decision": "PASS for private author review",
+  "edition": "1.0",
+  "candidate_date": "2026-12-02",
+  "public_release": false,
+  "citation_schema": "https://citation-file-format.github.io/1.2.0/schema.json",
+  "citation_schema_check": "pass",
+  "cff_sha256": "124099022133bbb1ccfdea5493928ace0a771f7f2195ea6efa7f93a98256a70d",
+  "formalization_sha256": "a4f6d11a5229535ca93f2358f0ccd3cd5e977f4942817a33663298829ff0cb93",
+  "formalization_build": "8a781faccbf49f186f996f22ce3df9a9ab4b7ab3",
+  "lean_job": "https://github.com/jtraverso/combinatorics-graph-theory-papers/actions/runs/46860365074/job/143387730164",
+  "evidence": {
+    "editions": "preprints/MYCIELSKI/02_validation/editorial.json",
+    "lean": "preprints/MYCIELSKI/02_validation/lean/build.json",
+    "graph_sdp": "preprints/MYCIELSKI/03_reproducibility/results/verification.json",
+    "algebra": "preprints/MYCIELSKI/03_reproducibility/results/algebra.json",
+    "height": "preprints/MYCIELSKI/03_reproducibility/results/height_summary.json",
+    "provenance": "preprints/MYCIELSKI/02_validation/provenance.md"
+  }
+}

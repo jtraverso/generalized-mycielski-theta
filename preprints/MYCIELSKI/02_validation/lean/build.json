@@ -1,0 +1,116 @@
+{
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_output_sha256": "8f33dfdc6b40f7a141bd4ec1f7a72152b6bc59b78f0f05a298a0049af1af2405",
+  "axiom_queries": 76,
+  "build_commands": [
+    "lake build +LovaszTheta.Duality",
+    "lake build",
+    "lake env lean Audit.lean"
+  ],
+  "build_success_output": [
+    "Build completed successfully (6855 jobs).",
+    "Build completed successfully (7050 jobs)."
+  ],
+  "compiler_toolchain": "leanprover/lean4:v4.36.0",
+  "conclusion": "success",
+  "dependency_revisions": {
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "lovasz_theta": "37019ecfa2c34ce22c8a9fe9f54e97efb01c71df",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+  },
+  "event": "push",
+  "finished_at": "2026-12-02T10:25:08Z",
+  "head_sha": "8a781faccbf49f186f996f22ce3df9a9ab4b7ab3",
+  "job_id": 143387730164,
+  "job_url": "https://github.com/jtraverso/combinatorics-graph-theory-papers/actions/runs/46860365074/job/143387730164",
+  "lean_proof_build_targets": 48,
+  "notes": "Axiom output is the complete sequence of the Lean #print axioms records from CI, with GitHub log timestamp prefixes removed. The archive retains all 52 upstream source files by Git blob identity.",
+  "proof_commit": "e0371067f9fd1c2ccc9857934827372a53e51190",
+  "ref": "mycielski-theta-lean",
+  "run_attempt": 1,
+  "run_id": 46860365074,
+  "run_url": "https://github.com/jtraverso/combinatorics-graph-theory-papers/actions/runs/46860365074",
+  "source_file_manifest_sha256": "c6a8c8712f797f3fde077769f321394b617ba1f9c71231819188451843580f75",
+  "source_git_blob_count": 52,
+  "source_path": "private-drafts/palomar-extensions/mycielski/formal",
+  "started_at": "2026-12-02T10:21:45Z",
+  "status": "completed",
+  "steps": [
+    {
+      "completed_at": "2026-12-02T10:21:47Z",
+      "conclusion": "success",
+      "name": "Set up job",
+      "number": 1,
+      "started_at": "2026-12-02T10:21:46Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-02T10:21:49Z",
+      "conclusion": "success",
+      "name": "Run actions/checkout@v4",
+      "number": 2,
+      "started_at": "2026-12-02T10:21:47Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-02T10:23:17Z",
+      "conclusion": "success",
+      "name": "Restore pinned Lean and mathlib",
+      "number": 3,
+      "started_at": "2026-12-02T10:21:49Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-02T10:23:34Z",
+      "conclusion": "success",
+      "name": "Install toolchain and dependencies",
+      "number": 4,
+      "started_at": "2026-12-02T10:23:17Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-02T10:25:05Z",
+      "conclusion": "success",
+      "name": "Check proofs and axiom dependencies",
+      "number": 5,
+      "started_at": "2026-12-02T10:23:34Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-02T10:25:05Z",
+      "conclusion": "success",
+      "name": "Post Restore pinned Lean and mathlib",
+      "number": 9,
+      "started_at": "2026-12-02T10:25:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-02T10:25:05Z",
+      "conclusion": "success",
+      "name": "Post Run actions/checkout@v4",
+      "number": 10,
+      "started_at": "2026-12-02T10:25:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-02T10:25:05Z",
+      "conclusion": "success",
+      "name": "Complete job",
+      "number": 11,
+      "started_at": "2026-12-02T10:25:05Z",
+      "status": "completed"
+    }
+  ],
+  "workflow_name": "Verify Mycielski theta"
+}

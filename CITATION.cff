@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Private preprint 1.0 for final author review. Please use the public release metadata after publication."
+type: software
+title: "The Lovász theta number of generalized Mycielski graphs: manuscript and formalization companion"
+version: "1.0"
+repository-code: "https://github.com/jtraverso/generalized-mycielski-theta"
+authors:
+  - family-names: "Traverso Gianini"
+    given-names: "Juan Pablo"
+    orcid: "https://orcid.org/0009-0003-6068-4096"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "The Lovász theta number of generalized Mycielski graphs"
+  authors:
+    - family-names: "Traverso Gianini"
+      given-names: "Juan Pablo"
+      orcid: "https://orcid.org/0009-0003-6068-4096"
+  year: 2026
+  version: "1.0"

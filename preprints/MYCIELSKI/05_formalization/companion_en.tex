@@ -1,0 +1,83 @@
+% Adapted from the author's public Erdos Paper IV v1.23 series_template.tex.
+% Layout provenance is recorded in 02_validation; the Markdown is semantic authority.
+\documentclass[english,11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}[BoldFont=lmsans10-bold.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\usepackage{amsmath,amssymb}
+\providecommand{\mathscr}{\mathcal}
+\usepackage[english]{babel}
+\usepackage{microtype,parskip}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{xcolor,xurl}
+\usepackage{hyperref,bookmark}
+\usepackage{etoolbox,needspace}
+\setcounter{secnumdepth}{-\maxdimen}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcounter{none}
+\AtBeginEnvironment{longtable}{\Needspace{8\baselineskip}\small}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{7\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{6\baselineskip}}{}{}
+\urlstyle{same}
+
+\usepackage{graphicx}
+\providecommand{\pandocbounded}[1]{#1}
+
+\usepackage{float}
+
+\hypersetup{pdfauthor={Juan Pablo Traverso Gianini},pdftitle={Formal companion to “The Lovász theta number of generalized Mycielski graphs”},pdflang={en-US},colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\title{Formal companion to ``The Lovász theta number of generalized Mycielski graphs''}\author{Juan Pablo Traverso Gianini\\\small Independent researcher, Santiago, Chile\\\small \href{mailto:jtraverso@gmail.com}{jtraverso@gmail.com}\\\small \href{https://orcid.org/0009-0003-6068-4096}{ORCID: 0009-0003-6068-4096}}\date{}\begin{document}\raggedbottom\maketitle
+\begin{center}\textbf{Formal companion --- Preprint 1.0 --- December 2, 2026}\\DOI xxxx\end{center}
+\subsection{Abstract}\label{abstract}
+
+This companion identifies the Lean declarations used in the two transformation laws for generalized Mycielski graphs. It follows the proof from graph colorings to the two layer matrices, identifies the results for optimal colorings and their dependence on height, and gives the command for rebuilding the frozen sources.
+
+\subsection{1. The graph statements}\label{1-the-graph-statements}
+
+Let \(G\) be a finite nonempty simple graph, and let \(r\) be a positive integer. In Lean, \texttt{generalized\allowbreak{}Graph\ r\ G} has \(r\) layers and an apex. The ordinary Mycielski construction has \(r=2\). The expression \texttt{Lovasz\allowbreak{}Theta.\allowbreak{}theta\ G\textsuperscript{c}} denotes the Lovász theta number of the complement of \(G\). The other parameter, \texttt{vector\allowbreak{}Chromatic\ G}, uses a weak inequality on edges. On graphs with an edge, \texttt{vector\allowbreak{}Chromatic\_\allowbreak{}is\allowbreak{}Least\_\allowbreak{}vectors} in \texttt{Weak\allowbreak{}Lift.\allowbreak{}lean} identifies it as the least value admitted by a unit-vector coloring. The edgeless value is one.
+
+The two identities of Theorem 1.1 are \texttt{theta\_\allowbreak{}eq\_\allowbreak{}cone\allowbreak{}Transform} and \texttt{vector\allowbreak{}Chromatic\_\allowbreak{}eq\_\allowbreak{}cone\allowbreak{}Transform} in \texttt{Weak\allowbreak{}Transform.\allowbreak{}lean}. Each applies the same real function \texttt{cone\allowbreak{}Transform\ r} to its own input parameter. Thus equal base values give equal cone values, which answers Question 2 of Csonka and Simonyi for complementary theta. The real domain in the paper is \(\{1\}\cup[2,\infty)\). At input one the cone value is two. At every real input \(t\ge2\) the scalar maximum exists by \texttt{real\_\allowbreak{}scalar\_\allowbreak{}optimum} in \texttt{Scalar\allowbreak{}Domain.\allowbreak{}lean}.
+
+\subsection{2. From graph colorings to layer matrices}\label{2-from-graph-colorings-to-layer-matrices}
+
+For a graph with an edge, put \(b=1/(t-1)\), where \(t\) is its base parameter. A strict coloring has adjacent inner products equal to minus its slope. A weak coloring bounds these inner products from above. The proof of the reverse implication in the two-block formula uses a different certificate for each convention.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Strict colorings.} \texttt{exists\_\allowbreak{}theta\_\allowbreak{}kernel} in \texttt{Duality.\allowbreak{}lean} obtains the positive semidefinite compression kernels from optimal primal and dual theta matrices. \texttt{Graph\allowbreak{}Pair.\allowbreak{}to\allowbreak{}Blocks} in \texttt{Cone\allowbreak{}Blocks.\allowbreak{}lean} compresses a cone coloring to matrices indexed by the layers and the apex. The second matrix has zero apex row and column. The certificate for the greatest feasible positive slope is \texttt{cone\_\allowbreak{}sdp\_\allowbreak{}optimum} in \texttt{SDPOptimum.\allowbreak{}lean}.
+\item
+  \textbf{Weak colorings.} \texttt{exists\_\allowbreak{}weak\_\allowbreak{}kernel} in \texttt{Weak\allowbreak{}Dual\allowbreak{}Kernel.\allowbreak{}lean} yields weights whose edge terms have the sign required to sum inequalities. \texttt{Weak\allowbreak{}Graph\allowbreak{}Pair.\allowbreak{}to\allowbreak{}Scalar} in \texttt{Weak\allowbreak{}Compression.\allowbreak{}lean} extracts scalar amplitudes from a weak coloring. The return to graph colorings uses nonnegative coefficients on the base edge products. This is where the formal proof uses the direction of the weak inequality.
+\end{itemize}
+
+The scalar and matrix constraints at a trial slope are related by \texttt{scalar\allowbreak{}Path\_\allowbreak{}iff\_\allowbreak{}blocks} in \texttt{Scalar\allowbreak{}Blocks.\allowbreak{}lean}. For \(0\le s\le b\), \texttt{scalar\_\allowbreak{}path\_\allowbreak{}iff\_\allowbreak{}greedy} in \texttt{Angle\allowbreak{}Iteration.\allowbreak{}lean} decides scalar feasibility by \(r-1\) applications of the largest feasible one-step amplitude followed by a comparison with \(s\).
+
+\subsection{3. Optimal colorings and exact values}\label{3-optimal-colorings-and-exact-values}
+
+The assertion that both blocks can have rank one at the same optimum is \texttt{exists\_\allowbreak{}rank\_\allowbreak{}one\_\allowbreak{}optimum} in \texttt{Optimal\allowbreak{}Rank.\allowbreak{}lean}. The optimal recurrence is \texttt{exists\_\allowbreak{}optimal\_\allowbreak{}recurrence} in \texttt{Layer\allowbreak{}Recurrence.\allowbreak{}lean}. Given an optimal coloring of a base graph with an edge in \(d\) coordinates, \texttt{optimal\_\allowbreak{}color\_\allowbreak{}add\_\allowbreak{}coordinate} in \texttt{Angle\allowbreak{}Optimal.\allowbreak{}lean} and \texttt{weak\_\allowbreak{}optimal\_\allowbreak{}add\_\allowbreak{}coordinate} in \texttt{Transform\allowbreak{}Rates.\allowbreak{}lean} produce a coloring of its cone at the optimal strict or weak slope in \(d+1\) coordinates.
+
+At height three, \texttt{exists\allowbreak{}Unique\_\allowbreak{}admissible\_\allowbreak{}sextic} in \texttt{General\allowbreak{}Unique.\allowbreak{}lean} proves uniqueness on the stated interval. The polynomial and radical equations agree there. The identification with the transform for each real \(k=t-1\ge1\) is \texttt{cone\allowbreak{}Transform\_\allowbreak{}three\_\allowbreak{}of\_\allowbreak{}root} in \texttt{Real\allowbreak{}Three.\allowbreak{}lean}. For input three, \texttt{theta\_\allowbreak{}three\_\allowbreak{}at\_\allowbreak{}three} in \texttt{Input\allowbreak{}Three.\allowbreak{}lean} gives the two exact rational endpoints in (4.5).
+
+At input two, \texttt{cone\allowbreak{}Transform\_\allowbreak{}at\_\allowbreak{}two} and \texttt{cone\allowbreak{}Transform\_\allowbreak{}at\_\allowbreak{}two\_\allowbreak{}asymptotic} in \texttt{Transform\allowbreak{}Rates.\allowbreak{}lean} give the odd-cycle formula and its leading asymptotic term. For each fixed \(t>2\), \texttt{cone\allowbreak{}Transform\_\allowbreak{}exponential\_\allowbreak{}rate} in \texttt{Exponential\allowbreak{}Transform.\allowbreak{}lean} gives explicit positive upper and lower multiples of \((t-1+\sqrt{t(t-2)})^{-2r}\). Section 5.1 asks about varying inputs \(t=2+\lambda/r^2\) for fixed \(\lambda>0\). This limit remains open in the manuscript.
+
+\clearpage
+\subsection{4. Reproducing the verification}\label{4-reproducing-the-verification}
+
+The author's Palomar formalizations of the ordinary Mycielski graph and the Lovász bound for the pentagon are the starting points for the comparison in this paper. \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-17-000009&version=2}{Mycielski entry} · \href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-21-000003&version=1}{Pentagon entry}
+
+The definition \texttt{generalized\allowbreak{}Graph} is local to \texttt{Lift.\allowbreak{}lean}. For complementary theta the project imports \texttt{Lovasz\allowbreak{}Theta.\allowbreak{}Duality} from Jinshan Mu's library. The proofs use the declarations \texttt{exists\_\allowbreak{}dual\_\allowbreak{}certificate}, \texttt{exists\_\allowbreak{}theta\_\allowbreak{}maximizer}, and \texttt{theta\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}majorant}. The library is pinned at the revision used in the build. \href{https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df}{LovaszTheta}
+
+The proofs were frozen at commit \texttt{e0371067\allowbreak{}f9fd1c2c\allowbreak{}cc985793\allowbreak{}4827372a\allowbreak{}53e51190}. Their code is identical in the compiled and audited revision \texttt{8a781fac\allowbreak{}cbf49f18\allowbreak{}6f996f22\allowbreak{}ce3df9a9\allowbreak{}ab4b7ab3}. The latter adds a direct query for the exact formula at input two to \texttt{Audit.\allowbreak{}lean}, bringing the audit to 76 declarations. The project uses Lean 4.36.0, Mathlib at \texttt{fc4f59e5\allowbreak{}77feb1a4\allowbreak{}956671bc\allowbreak{}04ac18aa\allowbreak{}af8cd842}, and Jinshan Mu's LovaszTheta project at \texttt{37019ecf\allowbreak{}a2c34ce2\allowbreak{}2c8a9fe9\allowbreak{}f54e97ef\allowbreak{}b01c71df}.
+
+Extract \texttt{mycielski-theta-lean-v1.\allowbreak{}0.\allowbreak{}zip} and open the directory containing \texttt{reproduce.\allowbreak{}py}. The full check requires Python 3.11 or later, Git, Elan, and network access on the first build. Run the following command.
+
+\begin{verbatim}
+python3 reproduce.py
+\end{verbatim}
+
+The helper checks the recorded source and all ten dependency revisions, builds the upstream duality target and the 48 local library targets, and runs the 76 axiom queries. The recorded audit found only the standard Lean axioms \texttt{propext}, \texttt{Classical.\allowbreak{}choice}, and \texttt{Quot.\allowbreak{}sound} among the dependencies of these declarations. The archive includes the checked output in \texttt{validation/\allowbreak{}checking-axioms.\allowbreak{}log}. To check the source inventory and revision pins without running Lean, use \texttt{python3\ reproduce.\allowbreak{}py\ -\/\allowbreak{}-source-only}.
+\end{document}

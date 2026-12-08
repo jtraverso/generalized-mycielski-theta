@@ -80,10 +80,10 @@ structure ScalarConePath (r : ℕ) (b s : ℝ) where
   apex_a : a r = 0
   step : ∀ i, i < r → s ≤ x i * x (i+1) + b*a i*a (i+1)
 
-private def index (r n : ℕ) : Option (Fin r) := if h : n < r then some ⟨n,h⟩ else none
+def index (r n : ℕ) : Option (Fin r) := if h : n < r then some ⟨n,h⟩ else none
 
-private theorem index_self (r : ℕ) : index r r = none := by simp [index]
-private theorem index_eq {r n : ℕ} (h : n < r) : index r n = some ⟨n,h⟩ := by simp [index,h]
+theorem index_self (r : ℕ) : index r r = none := by simp [index]
+theorem index_eq {r n : ℕ} (h : n < r) : index r n = some ⟨n,h⟩ := by simp [index,h]
 
 /-- Extract the two nonnegative square roots of the diagonals. -/
 def ConeBlocks.toScalar {r : ℕ} (hr : 0 < r) {b s : ℝ} (hb : 0 ≤ b) (p : ConeBlocks r b s) :

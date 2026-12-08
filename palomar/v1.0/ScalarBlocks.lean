@@ -11,18 +11,20 @@ noncomputable section
 open Matrix
 namespace MycielskiTheta
 
-private def number {r : ℕ} : Option (Fin r) → ℕ
+namespace ScalarBlocksAux
+
+def number {r : ℕ} : Option (Fin r) → ℕ
   | none => r
   | some i => i.val
 
-private def pdot (v w : ℝ × ℝ) : ℝ := v.1*w.1 + v.2*w.2
-private def rot (q : ℝ) (v : ℝ × ℝ) : ℝ × ℝ :=
+def pdot (v w : ℝ × ℝ) : ℝ := v.1*w.1 + v.2*w.2
+def rot (q : ℝ) (v : ℝ × ℝ) : ℝ × ℝ :=
   (q*v.1 - Real.sqrt (1-q^2)*v.2, Real.sqrt (1-q^2)*v.1 + q*v.2)
-private def vecs (q : ℕ → ℝ) : ℕ → ℝ × ℝ
+def vecs (q : ℕ → ℝ) : ℕ → ℝ × ℝ
   | 0 => (1,0)
   | n+1 => rot (q n) (vecs q n)
 
-private theorem vecs_unit (q : ℕ → ℝ) (hq : ∀ n, (q n)^2 ≤ 1) :
+theorem vecs_unit (q : ℕ → ℝ) (hq : ∀ n, (q n)^2 ≤ 1) :
     ∀ n, pdot (vecs q n) (vecs q n) = 1 := by
   intro n
   induction n with
@@ -34,25 +36,29 @@ private theorem vecs_unit (q : ℕ → ℝ) (hq : ∀ n, (q n)^2 ≤ 1) :
       _ = ((q n)^2 + Real.sqrt (1-(q n)^2)^2)*pdot (vecs q n) (vecs q n) := by dsimp [rot,pdot]; ring
       _ = 1 := by rw [hrad,ih]; ring
 
-private theorem vecs_link (q : ℕ → ℝ) (hq : ∀ n, (q n)^2 ≤ 1) (i : ℕ) :
+theorem vecs_link (q : ℕ → ℝ) (hq : ∀ n, (q n)^2 ≤ 1) (i : ℕ) :
     pdot (vecs q i) (vecs q (i+1)) = q i := by
   calc
     _ = (q i)*pdot (vecs q i) (vecs q i) := by change pdot _ (rot _ _) = _; dsimp [pdot,rot]; ring
     _ = _ := by rw [vecs_unit q hq,mul_one]
 
-private def scale (x : ℝ) (v : ℝ × ℝ) := (x*v.1,x*v.2)
-private def gram {I : Type*} (v : I → ℝ × ℝ) : Matrix I I ℝ :=
+def scale (x : ℝ) (v : ℝ × ℝ) := (x*v.1,x*v.2)
+def gram {I : Type*} (v : I → ℝ × ℝ) : Matrix I I ℝ :=
   Matrix.vecMulVec (fun i => (v i).1) (fun i => (v i).1) +
   Matrix.vecMulVec (fun i => (v i).2) (fun i => (v i).2)
 
-private theorem gram_psd {I : Type*} (v : I → ℝ × ℝ) : (gram v).PosSemidef := by
+theorem gram_psd {I : Type*} (v : I → ℝ × ℝ) : (gram v).PosSemidef := by
   have h (f : I → ℝ) : (Matrix.vecMulVec f f).PosSemidef := by
     simpa using Matrix.posSemidef_vecMulVec_self_star f
   exact (h _).add (h _)
 
-private theorem gram_apply {I : Type*} (v : I → ℝ × ℝ) (z : I → ℝ) (i j : I) :
+theorem gram_apply {I : Type*} (v : I → ℝ × ℝ) (z : I → ℝ) (i j : I) :
     gram (fun k => scale (z k) (v k)) i j = z i*z j*pdot (v i) (v j) := by
   simp [gram, pdot, scale, Matrix.vecMulVec] <;> ring
+
+end ScalarBlocksAux
+
+open ScalarBlocksAux
 
 /-- Realize a scalar path by two Gram matrices each built in the plane. -/
 def ScalarConePath.toBlocks {r : ℕ} {b s : ℝ} (hs : 0 ≤ s) (p : ScalarConePath r b s) :

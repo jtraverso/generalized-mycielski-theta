@@ -1,0 +1,21 @@
+name: Palomar preflight — Mycielski theta 1.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'palomar/v1.0/**'
+      - '.github/workflows/palomar-mycielski.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: myctheta2026
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"palomar/v1.0","comparator_config_path":"palomar/v1.0/comparator.json","formalization_metadata_path":"palomar/v1.0/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'

@@ -23,6 +23,10 @@ Csonka and Simonyi asked whether the complementary Lovász theta number of a gra
 
 After extracting the complete edition, run `python3 scripts/verify_release.py` from its root to verify the files and archived evidence. To regenerate the TeX and PDFs from Markdown, run `python3 scripts/typeset.py` with Pandoc 3 and XeLaTeX. The [layout files](preprints/MYCIELSKI/03_reproducibility/layout) specify the fonts and page format.
 
+## Palomar Registry / Registro Palomar
+
+[Lean project prepared for Palomar, preprint 1.0](palomar/v1.0/README.md) · [Comparator and submission gates](palomar/v1.0/SUBMISSION.md). Registration is a separate process from the preprint release.
+
 ## Citation and licenses / Cita y licencias
 
 Juan Pablo Traverso Gianini. *The Lovász theta number of generalized Mycielski graphs*. Preprint 1.0, 2026. Zenodo DOI reserved for this edition: [10.5281/zenodo.24749843](https://doi.org/10.5281/zenodo.24749843).

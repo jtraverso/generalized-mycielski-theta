@@ -1,0 +1,78 @@
+version: v0.4
+project:
+  name: The Lovász theta number of generalized Mycielski graphs
+  description: At each positive height the generalized Mycielski construction preserves
+    both order and equality of complementary Lovász theta values on finite nonempty
+    graphs.
+  authors:
+  - Juan Pablo Traverso Gianini
+  responsible_maintainers:
+  - Juan Pablo Traverso Gianini
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C15
+  - 05C50
+sources:
+- title: The Lovász theta number of generalized Mycielski graphs
+  authors:
+  - Juan Pablo Traverso Gianini
+  id: https://doi.org/10.5281/zenodo.24749843
+  type: preprint
+  location: Theorem 1.1, complementary-theta order and equality for all positive heights
+  relationship: formalizes
+  author_endorsement: participated
+status:
+  scope: The two compared statements give order preservation and invariance under
+    equality for complementary theta. Other theorems of the preprint are in the frozen
+    source distribution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - ChatGPT/Codex (OpenAI)
+    framework: Codex
+    tool_setup: Lean 4 and mathlib, with the pinned LovaszTheta library of Jinshan
+      Mu. Proof sources come from the audited preprint archive.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+    prompting_notes: Prepared under the direction of the author.
+  spend_usd: not tracked
+fidelity:
+  divergences: The comparison isolates the complementary-theta order and equality part of Theorem 1.1;
+    it does not separately compare the numerical formula, vector chromatic transform,
+    height-three polynomial or asymptotic claims. The SDP and graph adjacency are
+    independently defined in Challenge.lean, without importing the proof project.
+related_formalizations:
+- id: PALOMAR-2026-10-17-000009
+  relationship: other
+  note: Author's earlier formalization of the ordinary Mycielskian and fractional coloring; conceptual antecedent, no direct code import.
+- id: PALOMAR-2026-10-21-000003
+  relationship: other
+  note: Author's earlier Lovász-theta work on the pentagon; conceptual antecedent, no direct code import.
+- id: https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df
+  relationship: builds-on
+  note: Direct pinned Lean dependency for trace-one theta SDP duality and primal/dual attainment.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: Matched the two statements with Universal.lean in the audited release.
+alignment:
+  namespace: MycielskiRegistry
+  statements:
+  - source: Theorem 1.1, order preservation
+    lean: MycielskiRegistry.cone_theta_mono
+    module: Challenge
+    status: proved
+  - source: Theorem 1.1, equality preservation
+    lean: MycielskiRegistry.cone_theta_congr
+    module: Challenge
+    status: proved

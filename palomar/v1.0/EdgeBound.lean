@@ -1,6 +1,7 @@
 module
 
-public import LovaszTheta.Duality
+public import ThetaSDP.StrongDuality
+public import ThetaSDP.Bounds
 public import Lift
 import all Lift
 public import Mathlib.Tactic
@@ -18,7 +19,7 @@ variable {V : Type*} [Fintype V]
 
 /-- A single edge gives a trace-one rank-one primal witness with objective two. -/
 theorem two_le_theta_compl_of_edge (G : SimpleGraph V) {a b : V} (hab : G.Adj a b) :
-    2 ≤ LovaszTheta.theta Gᶜ := by
+    2 ≤ ThetaSDP.theta Gᶜ := by
   classical
   let x : V → ℝ := fun i => (if i=a then 1 else 0) + (if i=b then 1 else 0)
   let X := (1/2 : ℝ) • Matrix.vecMulVec x x
@@ -33,7 +34,7 @@ theorem two_le_theta_compl_of_edge (G : SimpleGraph V) {a b : V} (hab : G.Adj a 
     · by_cases h' : i = b <;> simp [x,h,h',hab.ne.symm]
   have hpsd : (Matrix.vecMulVec x x).PosSemidef := by
     simpa using Matrix.posSemidef_vecMulVec_self_star x
-  have hfeas : LovaszTheta.Feasible Gᶜ X := by
+  have hfeas : ThetaSDP.Feasible Gᶜ X := by
     refine ⟨hpsd.smul (by norm_num : (0:ℝ) ≤ 1/2), ?_, ?_⟩
     · change ∑ i, X i i = 1
       simp_rw [hentry,hsquare]
@@ -56,14 +57,14 @@ theorem two_le_theta_compl_of_edge (G : SimpleGraph V) {a b : V} (hab : G.Adj a 
       · exact (he.2 hab).elim
       · exact (he.2 hab.symm).elim
       · exact (he.1 rfl).elim
-  have hobj : LovaszTheta.objective X = 2 := by
-    unfold LovaszTheta.objective
+  have hobj : ThetaSDP.objective X = 2 := by
+    unfold ThetaSDP.objective
     have hrow (i : V) : (∑ j, X i j) = x i := by
       simp_rw [hentry, ← mul_assoc]
       rw [← Finset.mul_sum,hsum]
       ring
     simpa only [hrow] using hsum
-  simpa only [hobj] using LovaszTheta.objective_le_theta hfeas
+  simpa only [hobj] using ThetaSDP.objective_le_theta hfeas
 
 /-- Every positive-height cone on a nonempty vertex type has its apex edge. -/
 theorem cone_has_edge [Nonempty V] (G : SimpleGraph V) {r : ℕ} (hr : 0 < r) :
@@ -75,16 +76,16 @@ theorem cone_has_edge [Nonempty V] (G : SimpleGraph V) {r : ℕ} (hr : 0 < r) :
   omega
 
 theorem two_le_theta_compl_cone [Nonempty V] (G : SimpleGraph V) {r : ℕ} (hr : 0 < r) :
-    2 ≤ LovaszTheta.theta (generalizedGraph r G)ᶜ := by
+    2 ≤ ThetaSDP.theta (generalizedGraph r G)ᶜ := by
   obtain ⟨u,v,he⟩ := cone_has_edge G hr
   exact two_le_theta_compl_of_edge _ he
 
 /-- With at least one vertex and no edges, complementary theta is one. -/
 theorem theta_compl_of_no_edges [Nonempty V] (G : SimpleGraph V)
-    (hn : ∀ i j, ¬ G.Adj i j) : LovaszTheta.theta Gᶜ = 1 := by
+    (hn : ∀ i j, ¬ G.Adj i j) : ThetaSDP.theta Gᶜ = 1 := by
   classical
-  apply le_antisymm _ (LovaszTheta.one_le_theta Gᶜ)
-  apply LovaszTheta.theta_le_of_majorant (B := (1 : Matrix V V ℝ))
+  apply le_antisymm _ (ThetaSDP.one_le_theta Gᶜ)
+  apply ThetaSDP.theta_le_of_majorant (B := (1 : Matrix V V ℝ))
   · simpa using (Matrix.PosSemidef.zero (n := V) (R := ℝ))
   · intro i j h
     by_cases he : i=j
@@ -94,11 +95,11 @@ theorem theta_compl_of_no_edges [Nonempty V] (G : SimpleGraph V)
 
 private theorem theta_compl_le_two_of_sign [Nonempty V] (G : SimpleGraph V)
     (f : V → ℝ) (hf : ∀ i, f i * f i = 1)
-    (he : ∀ i j, G.Adj i j → f i * f j = -1) : LovaszTheta.theta Gᶜ ≤ 2 := by
+    (he : ∀ i j, G.Adj i j → f i * f j = -1) : ThetaSDP.theta Gᶜ ≤ 2 := by
   classical
   let K := Matrix.vecMulVec f f
   let B := (2 : ℝ) • (1 : Matrix V V ℝ) - K
-  apply LovaszTheta.theta_le_of_majorant (B := B)
+  apply ThetaSDP.theta_le_of_majorant (B := B)
   · dsimp only [B]
     rw [sub_sub_cancel]
     simpa [K] using Matrix.posSemidef_vecMulVec_self_star f
@@ -114,7 +115,7 @@ private theorem theta_compl_le_two_of_sign [Nonempty V] (G : SimpleGraph V)
 /-- The edgeless branch is independent of the number of positive-height layers. -/
 theorem theta_compl_cone_of_no_edges [Nonempty V] (G : SimpleGraph V)
     (hn : ∀ i j, ¬ G.Adj i j) {r : ℕ} (hr : 0 < r) :
-    LovaszTheta.theta (generalizedGraph r G)ᶜ = 2 := by
+    ThetaSDP.theta (generalizedGraph r G)ᶜ = 2 := by
   let f : ConeVertex r V → ℝ := fun u => if u.isNone then 1 else -1
   apply le_antisymm _ (two_le_theta_compl_cone G hr)
   apply theta_compl_le_two_of_sign _ f

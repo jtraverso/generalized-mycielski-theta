@@ -38,13 +38,13 @@ def GraphPair.feasibleThree {V D : Type*} [Fintype V] [Fintype D] [DecidableEq V
 the standard trace-one Lovász theta number of the complement. -/
 theorem theta_three_eq_of_root {V : Type*} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) {k h : ℝ} (hk : 1 ≤ k)
-    (ht : LovaszTheta.theta Gᶜ = k+1)
+    (ht : ThetaSDP.theta Gᶜ = k+1)
     (hh : 0 < h) (adm : 2*k*h + h^2 < 1) (hr : radicalEquation k h) :
-    LovaszTheta.theta (generalizedGraph 3 G)ᶜ = k+1+h := by
+    ThetaSDP.theta (generalizedGraph 3 G)ᶜ = k+1+h := by
   classical
   let H := generalizedGraph 3 G
-  let K := LovaszTheta.theta Hᶜ - 1
-  have hK : LovaszTheta.theta Hᶜ = K + 1 := by dsimp [K]; ring
+  let K := ThetaSDP.theta Hᶜ - 1
+  have hK : ThetaSDP.theta Hᶜ = K + 1 := by dsimp [K]; ring
   have hK1 : (1:ℝ) ≤ K := by
     have := two_le_theta_compl_cone G (show 0 < 3 by decide)
     dsimp [K,H]; linarith
@@ -54,7 +54,7 @@ theorem theta_three_eq_of_root {V : Type*} [Fintype V] [Nonempty V]
   let p := threeLayerSaturated hk hh adm hr
   let amp := p.signedAmplitudes
   obtain ⟨c,cu,ce⟩ := theta_strict_vectors G k hk0 ht
-  have hUpper : LovaszTheta.theta Hᶜ ≤ k+1+h := by
+  have hUpper : ThetaSDP.theta Hᶜ ≤ k+1+h := by
     have tx := theta_le_of_strict_vectors H (1/(k+h)) (by positivity)
       (amp.extend c) (amp.unit_lift c cu)
       (fun _ _ e => amp.strict_edge_lift c ce e)
@@ -75,14 +75,14 @@ theorem theta_three_eq_of_root {V : Type*} [Fintype V] [Nonempty V]
 Both theta occurrences use the ordinary primal SDP on the complemented graph. -/
 theorem theta_three_increment {V : Type*} [Fintype V] (G : SimpleGraph V)
     {a b : V} (edge : G.Adj a b) :
-    let k := LovaszTheta.theta Gᶜ - 1
+    let k := ThetaSDP.theta Gᶜ - 1
     ∃! h : ℝ, (0 < h ∧ h < Real.sqrt (k^2+1)-k ∧ polynomial k h = 0) ∧
-      LovaszTheta.theta (generalizedGraph 3 G)ᶜ = LovaszTheta.theta Gᶜ + h := by
+      ThetaSDP.theta (generalizedGraph 3 G)ᶜ = ThetaSDP.theta Gᶜ + h := by
   classical
   letI : Nonempty V := ⟨a⟩
   dsimp only
-  let k := LovaszTheta.theta Gᶜ - 1
-  have ht : LovaszTheta.theta Gᶜ = k+1 := by dsimp [k]; ring
+  let k := ThetaSDP.theta Gᶜ - 1
+  have ht : ThetaSDP.theta Gᶜ = k+1 := by dsimp [k]; ring
   have hk : 1 ≤ k := by have := two_le_theta_compl_of_edge G edge; dsimp [k]; linarith
   obtain ⟨h,hs,uniq⟩ := existsUnique_admissible_sextic k hk
   have adm := (admissible_upper_iff hk hs.1).2 hs.2.1

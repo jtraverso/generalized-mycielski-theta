@@ -2,11 +2,11 @@
 
 This is the **full-source Lean 4 project** corresponding to preprint 1.0. It is not a new paper edition. It includes the two independently stated claims selected for Comparator, together with the original development modules and pinned external dependencies.
 
-**Theorem compared:** for nonempty finite simple graphs `G` and `H`, and any positive height `r`, the generalized Mycielski construction preserves the order and equality of the **complementary Lovász theta number**. The graph construction uses `r` copied layers plus one apex, so ordinary Mycielski corresponds to `r=2`. The Challenge states the trace-one primal SDP independently, with its graph construction and no import from the candidate proof or the pinned external LovaszTheta project.
+**Theorem compared:** for nonempty finite simple graphs `G` and `H`, and any positive height `r`, the generalized Mycielski construction preserves the order and equality of the **complementary Lovász theta number**. The graph construction uses `r` copied layers plus one apex, so ordinary Mycielski corresponds to `r=2`. The Challenge states the trace-one primal SDP independently, with its graph construction and no import from the candidate proof or ThetaSDP.
 
 **Comparison surface:** `MycielskiRegistry.cone_theta_mono` and `MycielskiRegistry.cone_theta_congr`. The proof is supplied by `MycielskiTheta.cone_theta_mono` and `MycielskiTheta.cone_theta_congr` in `Universal.lean`, with supporting modules. Other results in the preprint are **not separately compared** by this configuration; see the formal companion for their original frozen Lean theorem map. This distinction matters for how the Palomar entry should be described.
 
-**Provenance:** this project imports Jinshan Mu's `LovaszTheta.Duality` at a pinned Git commit for the SDP duality and attainment lemmas. Earlier related Palomar formalizations by the author are conceptual antecedents, not direct Lean imports. The manuscripts cite these contributions and Csonka–Simonyi's open question.
+**Provenance:** the original frozen preprint used Jinshan Mu's `LovaszTheta.Duality`; that historical attribution is preserved. This candidate port uses the author's independently developed `ThetaSDP` library, pinned to [`4c1348a`](https://github.com/jtraverso/lovasz-theta/tree/4c1348ac923434e5f783338a85e6f704577c8b0e), with an ordinary root-level Lake package. Its full mechanical verification is pending. The two compared statements and independent Challenge remain unchanged. The manuscripts cite the original contributions and Csonka–Simonyi's open question.
 
 **Submission material:** `Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`, `lean-toolchain`, `lakefile.toml`, `lake-manifest.json`, `DEPENDENCY_PINS.json`, and the accompanying 49 development/audit Lean modules. All 51 Lean sources were adapted to Lean's module syntax. This port must be verified by the official Palomar reusable workflow before registration; the earlier 76-axiom audit belongs to the original frozen proof and is not a substitute for a new Comparator run.
 
@@ -16,7 +16,7 @@ See [SUBMISSION.md](SUBMISSION.md) for the exact paths, verification gate, and s
 
 # Theta de Lovász del Mycielskiano generalizado
 
-La altura `r` cuenta las capas antes del ápice. El Mycielskiano clásico tiene altura dos. El parámetro en los enunciados principales es `LovaszTheta.theta Gᶜ`, el óptimo del programa semidefinido de traza uno para el complemento de `G`.
+La altura `r` cuenta las capas antes del ápice. El Mycielskiano clásico tiene altura dos. El parámetro en los enunciados principales es `ThetaSDP.theta Gᶜ`, el óptimo del programa semidefinido de traza uno para el complemento de `G`.
 
 | Enunciado de Lean | Resultado |
 | --- | --- |
@@ -45,6 +45,6 @@ En la extensión débil, [WeakDualSeparation.lean](WeakDualSeparation.lean) y [W
 
 ## Reproducción
 
-Desde este directorio, ejecutar `lake update`, `lake exe cache get`, `lake build` y `lake env lean Audit.lean`. Las revisiones de mathlib y del proyecto LovaszTheta están fijadas en [lakefile.toml](lakefile.toml). La versión del compilador está en [lean-toolchain](lean-toolchain). El workflow comprueba las dependencias de los enunciados de [Audit.lean](Audit.lean) y admite los axiomas estándar `propext`, `Classical.choice` y `Quot.sound`.
+Desde este directorio, ejecutar `lake update`, `lake exe cache get`, `lake build` y `lake env lean Audit.lean`. Las revisiones de mathlib y de la biblioteca propia ThetaSDP están fijadas en [lakefile.toml](lakefile.toml). La versión del compilador está en [lean-toolchain](lean-toolchain). El workflow comprueba las dependencias de los enunciados de [Audit.lean](Audit.lean) y admite los axiomas estándar `propext`, `Classical.choice` y `Quot.sound`.
 
 Referencia de la pregunta publicada por B. Csonka y G. Simonyi, «Shannon Capacity, Lovász Theta Number and the Mycielski Construction», IEEE Transactions on Information Theory 70 (2024), sección 5, pregunta 2. [Artículo](https://doi.org/10.1109/TIT.2024.3394775)

@@ -15,8 +15,8 @@ open scoped Topology
 /-- The height-asymptotic equivalent of the complementary-theta increase for
 every graph with input two. Both sides are functions of the integral height. -/
 theorem theta_at_two_increment_asymptotic {V : Type*} [Fintype V] [Nonempty V]
-    (G : SimpleGraph V) (ht : LovaszTheta.theta Gᶜ = 2) :
-    (fun r : ℕ => LovaszTheta.theta (generalizedGraph r G)ᶜ - 2)
+    (G : SimpleGraph V) (ht : ThetaSDP.theta Gᶜ = 2) :
+    (fun r : ℕ => ThetaSDP.theta (generalizedGraph r G)ᶜ - 2)
       ~[atTop] (fun r : ℕ => Real.pi^2/(8*(r:ℝ)^2)) := by
   let u (r : ℕ) := coneAngle r/2
   let v (r : ℕ) := Real.pi/(4*(r:ℝ))

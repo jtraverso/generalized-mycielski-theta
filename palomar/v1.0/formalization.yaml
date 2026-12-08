@@ -37,8 +37,10 @@ automation:
     models:
     - ChatGPT/Codex (OpenAI)
     framework: Codex
-    tool_setup: Lean 4 and mathlib, with the pinned LovaszTheta library of Jinshan
-      Mu. Proof sources come from the audited preprint archive.
+    tool_setup: Lean 4 and mathlib, with the author's independently developed
+      ThetaSDP library pinned at the root of jtraverso/lovasz-theta.
+      The original preprint proof used Jinshan Mu's LovaszTheta library;
+      its provenance is retained. This port requires fresh mechanical verification.
     cost:
       wall_time: not tracked
       spend_usd: not tracked
@@ -58,13 +60,16 @@ related_formalizations:
   relationship: other
   note: Author's earlier Lovász-theta work on the pentagon; conceptual antecedent, no direct code import.
 - id: https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df
+  relationship: other
+  note: Historical direct dependency of the original frozen preprint; replaced in this candidate port, with attribution retained.
+- id: https://github.com/jtraverso/lovasz-theta/tree/4c1348ac923434e5f783338a85e6f704577c8b0e
   relationship: builds-on
-  note: Direct pinned Lean dependency for trace-one theta SDP duality and primal/dual attainment.
+  note: Direct pinned author-maintained ThetaSDP dependency, independently implemented from Mathlib.
 review:
   status: agent-reviewed
   reviewers:
   - OpenAI Codex
-  notes: Matched the two statements with Universal.lean in the audited release.
+  notes: Matched the two statements with Universal.lean in the audited release. The dependency migration is a candidate until the new preflight passes.
 alignment:
   namespace: MycielskiRegistry
   statements:

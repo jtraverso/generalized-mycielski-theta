@@ -18,10 +18,10 @@ private def hi₃ : ℝ := 47352591985448116 / 10000000000000000000
 /-- The certified numerical interval concerns the ordinary complementary theta
 of the cone over every graph with input theta three. -/
 theorem theta_three_at_three {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V)
-    (ht : LovaszTheta.theta Gᶜ = 3) :
+    (ht : ThetaSDP.theta Gᶜ = 3) :
     (30047352591985448115 : ℝ)/10000000000000000000 <
-      LovaszTheta.theta (generalizedGraph 3 G)ᶜ ∧
-    LovaszTheta.theta (generalizedGraph 3 G)ᶜ <
+      ThetaSDP.theta (generalizedGraph 3 G)ᶜ ∧
+    ThetaSDP.theta (generalizedGraph 3 G)ᶜ <
       (30047352591985448116 : ℝ)/10000000000000000000 := by
   have hlo : 0 < polynomial 2 lo₃ := by norm_num [polynomial, lo₃]
   have hhi : polynomial 2 hi₃ < 0 := by norm_num [polynomial, hi₃]
@@ -52,32 +52,32 @@ theorem theta_three_at_three {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGra
 /-- All the vertices of a complete graph give an optimal theta witness for
 the complement, given by the all-ones matrix divided by the order. -/
 theorem theta_compl_complete {V : Type*} [Fintype V] [Nonempty V] :
-    LovaszTheta.theta (⊤ : SimpleGraph V)ᶜ = Fintype.card V := by
+    ThetaSDP.theta (⊤ : SimpleGraph V)ᶜ = Fintype.card V := by
   classical
   rw [compl_top]
   let n : ℝ := Fintype.card V
   have hn : 0 < n := by dsimp [n]; exact_mod_cast Fintype.card_pos
-  let X : Matrix V V ℝ := n⁻¹ • LovaszTheta.allOnes
-  have hfeas : LovaszTheta.Feasible (⊥ : SimpleGraph V) X := by
-    refine ⟨LovaszTheta.posSemidef_allOnes.smul (inv_nonneg.mpr hn.le), ?_, ?_⟩
+  let X : Matrix V V ℝ := n⁻¹ • ThetaSDP.allOnes
+  have hfeas : ThetaSDP.Feasible (⊥ : SimpleGraph V) X := by
+    refine ⟨ThetaSDP.posSemidef_allOnes.smul (inv_nonneg.mpr hn.le), ?_, ?_⟩
     · change ∑ i : V, n⁻¹ * (1:ℝ) = 1
       simp [n, (show (Fintype.card V : ℝ) ≠ 0 from hn.ne')]
     · intro i j hij
       exact False.elim hij
-  have hobj : LovaszTheta.objective X = n := by
-    change LovaszTheta.objective (n⁻¹ • (LovaszTheta.allOnes : Matrix V V ℝ)) = n
-    rw [LovaszTheta.objective_smul, LovaszTheta.objective_allOnes]
+  have hobj : ThetaSDP.objective X = n := by
+    change ThetaSDP.objective (n⁻¹ • (ThetaSDP.allOnes : Matrix V V ℝ)) = n
+    rw [ThetaSDP.objective_smul, ThetaSDP.objective_allOnes]
     change n⁻¹ * n^2 = n
     field_simp [hn.ne'] <;> ring
-  have lower := LovaszTheta.objective_le_theta hfeas
+  have lower := ThetaSDP.objective_le_theta hfeas
   rw [hobj] at lower
-  exact le_antisymm (LovaszTheta.theta_le_card _) lower
+  exact le_antisymm (ThetaSDP.theta_le_card _) lower
 
 /-- In particular this is the range for the ten-vertex graph M₃(K₃). -/
 theorem theta_three_K3 :
     (30047352591985448115 : ℝ)/10000000000000000000 <
-      LovaszTheta.theta (generalizedGraph 3 (⊤ : SimpleGraph (Fin 3)))ᶜ ∧
-    LovaszTheta.theta (generalizedGraph 3 (⊤ : SimpleGraph (Fin 3)))ᶜ <
+      ThetaSDP.theta (generalizedGraph 3 (⊤ : SimpleGraph (Fin 3)))ᶜ ∧
+    ThetaSDP.theta (generalizedGraph 3 (⊤ : SimpleGraph (Fin 3)))ᶜ <
       (30047352591985448116 : ℝ)/10000000000000000000 := by
   apply theta_three_at_three
   simpa using theta_compl_complete (V := Fin 3)

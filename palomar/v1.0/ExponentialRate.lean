@@ -85,19 +85,19 @@ namespace MycielskiTheta
 /-- The actual complementary-theta increment at fixed t>2 has order
 q^(-2r). The constants depend only on t and hold from the first height. -/
 theorem theta_exponential_rate {V : Type*} [Fintype V] [Nonempty V]
-    (G : SimpleGraph V) {t : ℝ} (ht : LovaszTheta.theta Gᶜ = t)
+    (G : SimpleGraph V) {t : ℝ} (ht : ThetaSDP.theta Gᶜ = t)
     (h2 : 2 < t) {r : ℕ} (hr : 0 < r) :
     let q := t-1 + Real.sqrt (t*(t-2))
     let b := 1/(t-1)
     let D := 1+Real.sqrt (2/b)/(q-1)
-    (1/(b^2*D^2))/(q^r)^2 ≤ LovaszTheta.theta (generalizedGraph r G)ᶜ - t ∧
-    LovaszTheta.theta (generalizedGraph r G)ᶜ - t ≤ (4*(1+b)^2/b^2)/(q^r)^2 := by
+    (1/(b^2*D^2))/(q^r)^2 ≤ ThetaSDP.theta (generalizedGraph r G)ᶜ - t ∧
+    ThetaSDP.theta (generalizedGraph r G)ᶜ - t ≤ (4*(1+b)^2/b^2)/(q^r)^2 := by
   let H := generalizedGraph r G
-  let s := 1/(LovaszTheta.theta Hᶜ-1)
-  have hop := cone_scalar_optimum G hr (show 1 < LovaszTheta.theta Gᶜ by linarith)
+  let s := 1/(ThetaSDP.theta Hᶜ-1)
+  have hop := cone_scalar_optimum G hr (show 1 < ThetaSDP.theta Gᶜ by linarith)
   rw [ht] at hop
   have hc := ConeRate.optimal_rate (s := s) h2 hr hop
-  have he : 1+1/s-t = LovaszTheta.theta Hᶜ - t := by
+  have he : 1+1/s-t = ThetaSDP.theta Hᶜ - t := by
     simp only [s,one_div,inv_inv]
     ring
   dsimp only at hc ⊢

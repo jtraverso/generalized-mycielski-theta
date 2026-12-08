@@ -1,7 +1,7 @@
 name: Palomar preflight — Mycielski theta 1.0
 on:
   push:
-    branches: [main]
+    branches: [main, palomar-own-sdp]
     paths:
       - 'palomar/v1.0/**'
       - '.github/workflows/palomar-mycielski.yml'
@@ -23,3 +23,38 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"project_path":"palomar/v1.0","comparator_config_path":"palomar/v1.0/comparator.json","formalization_metadata_path":"palomar/v1.0/formalization.yaml","authorization_relationship":"I am a responsible author or maintainer"}'
+  full-source-audit:
+    needs: full-verify
+    if: github.ref == 'refs/heads/palomar-own-sdp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: palomar/v1.0
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          build: "true"
+          test: "false"
+          lint: "false"
+      - name: Audit every frozen theorem
+        working-directory: palomar/v1.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean Audit.lean | tee full-axiom-audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected=re.findall(r"^#print axioms (\S+)",Path("Audit.lean").read_text(),re.M)
+          output=Path("full-axiom-audit.log").read_text()
+          rows=dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",output))
+          empty=set(re.findall(r"'([^']+)' does not depend on any axioms",output))
+          assert len(expected)==76, len(expected)
+          assert set(expected)==set(rows)|empty, (set(expected)-set(rows)-empty)
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for name,raw in rows.items():
+              assert set(a.strip() for a in raw.split(',') if a.strip())<=allowed,(name,raw)
+          print(f"PASS: {len(expected)} audited theorems")
+          PY

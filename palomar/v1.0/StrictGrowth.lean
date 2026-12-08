@@ -61,21 +61,21 @@ theorem ConeBlocks.target_lt_base {r : ℕ} (hr : 0 < r) {b s : ℝ} (hb : 0 < b
 every finite nonempty graph, including edgeless input. -/
 theorem theta_compl_lt_cone {V : Type*} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) {r : ℕ} (hr : 0 < r) :
-    LovaszTheta.theta Gᶜ < LovaszTheta.theta (generalizedGraph r G)ᶜ := by
+    ThetaSDP.theta Gᶜ < ThetaSDP.theta (generalizedGraph r G)ᶜ := by
   classical
   have hcone := two_le_theta_compl_cone G hr
-  by_cases hn : LovaszTheta.theta Gᶜ ≤ 1
+  by_cases hn : ThetaSDP.theta Gᶜ ≤ 1
   · linarith
-  let k := LovaszTheta.theta Gᶜ - 1
+  let k := ThetaSDP.theta Gᶜ - 1
   let H := generalizedGraph r G
-  let K := LovaszTheta.theta Hᶜ - 1
+  let K := ThetaSDP.theta Hᶜ - 1
   have hk : 0 < k := by dsimp [k]; linarith
   have hK : 0 < K := by dsimp [K,H]; linarith
   obtain ⟨p⟩ := exists_theta_kernel G k hk (by dsimp [k]; ring)
   obtain ⟨c,hu,he⟩ := theta_strict_vectors H K hK (by dsimp [K]; ring)
   have hless := (p.toBlocks r (1/K) c hu he).target_lt_base hr (by positivity)
   have hlt := (div_lt_div_iff₀ hK hk).1 hless
-  change LovaszTheta.theta Gᶜ < LovaszTheta.theta Hᶜ
+  change ThetaSDP.theta Gᶜ < ThetaSDP.theta Hᶜ
   change (1 : ℝ) * k < 1*K at hlt
   dsimp [k,K] at hlt
   linarith

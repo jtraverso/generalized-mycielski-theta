@@ -78,7 +78,8 @@ public import Attainment
 import all Attainment
 public import KernelCompression
 import all KernelCompression
-public import LovaszTheta.Duality
+public import ThetaSDP.StrongDuality
+public import ThetaSDP.Bounds
 public import SpectralPair
 import all SpectralPair
 public import Coordinates
@@ -119,8 +120,8 @@ import all GeneralUnique
 #print axioms GeneralizedMycielski.ThreeLayerPolynomial.admissible_root_unique
 #print axioms GeneralizedMycielski.ThreeLayerPolynomial.existsUnique_admissible_sextic
 
-#print axioms LovaszTheta.exists_dual_certificate
-#print axioms LovaszTheta.exists_theta_maximizer
+#print axioms ThetaSDP.exists_dual_certificate
+#print axioms ThetaSDP.exists_theta_maximizer
 #print axioms MycielskiTheta.three_layer_coordinates
 
 #print axioms MycielskiTheta.SaturatedThree.bounds_feasible

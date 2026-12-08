@@ -30,9 +30,8 @@ name = "GeneralUnique"
 
 [[require]]
 name = "lovasz_theta"
-git = "https://github.com/jinshanmu/LovaszTheta.git"
-rev = "37019ecfa2c34ce22c8a9fe9f54e97efb01c71df"
-subDir = "Lean"
+git = "https://github.com/jtraverso/lovasz-theta.git"
+rev = "4c1348ac923434e5f783338a85e6f704577c8b0e"
 
 [[lean_lib]]
 name = "SpectralPair"

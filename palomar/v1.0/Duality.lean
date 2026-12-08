@@ -4,14 +4,15 @@ public import Coloring
 import all Coloring
 public import SpectralPair
 import all SpectralPair
-public import LovaszTheta.Duality
+public import ThetaSDP.StrongDuality
+public import ThetaSDP.Bounds
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Tactic
 
 @[expose] public section
 
 /-! The graph parameter is the trace-one semidefinite Lovász theta number.
-We specialize the primal and dual attainment theorems of LovaszTheta.Duality. -/
+We specialize the primal and dual attainment theorems of ThetaSDP.Duality. -/
 
 noncomputable section
 open Matrix Finset
@@ -21,18 +22,18 @@ namespace MycielskiTheta
 
 variable {V D : Type*} [Fintype V] [Nonempty V]
 
-private theorem standard_dual {k : ℝ} (G : SimpleGraph V) (ht : LovaszTheta.theta Gᶜ = k+1) :
+private theorem standard_dual {k : ℝ} (G : SimpleGraph V) (ht : ThetaSDP.theta Gᶜ = k+1) :
     ∃ Z : Matrix V V ℝ, Z.PosSemidef ∧ (∀ i, Z i i = k) ∧
       ∀ i j, G.Adj i j → Z i j = -1 := by
   classical
-  obtain ⟨Y, hY, hZ⟩ := LovaszTheta.exists_dual_certificate Gᶜ
-  let Z := (k+1) • (1 : Matrix V V ℝ) - LovaszTheta.allOnes + Y
+  obtain ⟨Y, hY, hZ⟩ := ThetaSDP.exists_dual_certificate Gᶜ
+  let Z := (k+1) • (1 : Matrix V V ℝ) - ThetaSDP.allOnes + Y
   refine ⟨Z, by simpa only [Z, ht] using hZ, ?_, ?_⟩
   · intro i
-    simp [Z, LovaszTheta.allOnes, hY i i (Gᶜ.irrefl)]
+    simp [Z, ThetaSDP.allOnes, hY i i (Gᶜ.irrefl)]
   · intro i j hij
     have hn : ¬ Gᶜ.Adj i j := fun e => ((SimpleGraph.compl_adj G i j).1 e).2 hij
-    simp [Z, LovaszTheta.allOnes, hY i j hn, Matrix.one_apply, hij.ne]
+    simp [Z, ThetaSDP.allOnes, hY i j hn, Matrix.one_apply, hij.ne]
 
 /-- Factor a positive semidefinite real matrix as the coordinate Gram matrix
 of a family in dimension exactly the size of its index type. -/
@@ -47,7 +48,7 @@ theorem exists_coords_of_posSemidef (K : Matrix V V ℝ) (hK : K.PosSemidef) :
 
 /-- A strict optimal vector coloring of the original graph is attained. -/
 theorem theta_strict_vectors (G : SimpleGraph V) (k : ℝ) (hk : 0 < k)
-    (ht : LovaszTheta.theta Gᶜ = k+1) :
+    (ht : ThetaSDP.theta Gᶜ = k+1) :
     ∃ c : V → V → ℝ, (∀ i, coordDot (c i) (c i) = 1) ∧
       ∀ i j, G.Adj i j → coordDot (c i) (c j) = -(1/k) := by
   classical
@@ -63,7 +64,7 @@ theorem theta_strict_vectors (G : SimpleGraph V) (k : ℝ) (hk : 0 < k)
 theorem theta_le_of_strict_vectors [Fintype D] (G : SimpleGraph V) (s : ℝ) (hs : 0 < s)
     (c : V → D → ℝ) (hu : ∀ i, coordDot (c i) (c i) = 1)
     (he : ∀ i j, G.Adj i j → coordDot (c i) (c j) = -s) :
-    LovaszTheta.theta Gᶜ ≤ 1+1/s := by
+    ThetaSDP.theta Gᶜ ≤ 1+1/s := by
   classical
   let M : Matrix D V ℝ := fun d i => c i d
   let K := Mᴴ * M
@@ -72,7 +73,7 @@ theorem theta_le_of_strict_vectors [Fintype D] (G : SimpleGraph V) (s : ℝ) (hs
     change (∑ d, star (M d i) * M d j) = ∑ d, c i d * c j d
     simp [M]
   let B := (1+1/s) • (1 : Matrix V V ℝ) - s⁻¹ • K
-  apply LovaszTheta.theta_le_of_majorant (B := B)
+  apply ThetaSDP.theta_le_of_majorant (B := B)
   · change ((1+1/s) • (1 : Matrix V V ℝ) - ((1+1/s) • 1 - s⁻¹ • K)).PosSemidef
     rw [sub_sub_cancel]
     exact hK.smul (inv_nonneg.mpr hs.le)
@@ -89,8 +90,8 @@ theorem theta_le_of_strict_vectors [Fintype D] (G : SimpleGraph V) (s : ℝ) (hs
 directly by a Schur product. This avoids eigenvectors and division by diagonal
 entries, so zero diagonal entries of an optimal primal are allowed. -/
 theorem exists_theta_kernel [DecidableEq V] (G : SimpleGraph V) (k : ℝ) (hk : 0 < k)
-    (ht : LovaszTheta.theta Gᶜ = k+1) : Nonempty (GraphPair G (1/k)) := by
-  obtain ⟨X,hX,hobj⟩ := LovaszTheta.exists_theta_maximizer Gᶜ
+    (ht : ThetaSDP.theta Gᶜ = k+1) : Nonempty (GraphPair G (1/k)) := by
+  obtain ⟨X,hX,hobj⟩ := ThetaSDP.exists_theta_maximizer Gᶜ
   obtain ⟨Z,hZ,hd,he⟩ := standard_dual G ht
   have ht0 : 0 < k+1 := by linarith
   let P := (k+1)⁻¹ • X
@@ -112,8 +113,8 @@ theorem exists_theta_kernel [DecidableEq V] (G : SimpleGraph V) (k : ℝ) (hk : 
       · rw [he _ _ a]; ring
       · simp [hzero i j e a]
   have hPsum : (∑ i, ∑ j, P i j) = 1 := by
-    change LovaszTheta.objective ((k+1)⁻¹ • X) = 1
-    rw [LovaszTheta.objective_smul,hobj,ht,inv_mul_cancel₀ ht0.ne']
+    change ThetaSDP.objective ((k+1)⁻¹ • X) = 1
+    rw [ThetaSDP.objective_smul,hobj,ht,inv_mul_cancel₀ ht0.ne']
   have hxtrace : (∑ i, X i i) = 1 := hX.2.1
   have hdiagSum : (∑ i, ∑ j, (P i j + Q i j)) = 1 := by
     simpa [hD] using hxtrace

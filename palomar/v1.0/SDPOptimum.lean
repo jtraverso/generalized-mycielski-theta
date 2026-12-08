@@ -16,19 +16,19 @@ attained maximum. Its reciprocal gives the usual complementary theta of
 the generalized Mycielski graph, for every positive height. -/
 theorem cone_sdp_optimum {V : Type*} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) {r : ℕ} (hr : 0 < r)
-    (hbase : 1 < LovaszTheta.theta Gᶜ) :
-    IsGreatest {s : ℝ | 0 < s ∧ Nonempty (ConeBlocks r (1/(LovaszTheta.theta Gᶜ-1)) s)}
-      (1/(LovaszTheta.theta (generalizedGraph r G)ᶜ-1)) := by
+    (hbase : 1 < ThetaSDP.theta Gᶜ) :
+    IsGreatest {s : ℝ | 0 < s ∧ Nonempty (ConeBlocks r (1/(ThetaSDP.theta Gᶜ-1)) s)}
+      (1/(ThetaSDP.theta (generalizedGraph r G)ᶜ-1)) := by
   classical
   let H := generalizedGraph r G
-  let k := LovaszTheta.theta Gᶜ-1
-  let l := LovaszTheta.theta Hᶜ-1
+  let k := ThetaSDP.theta Gᶜ-1
+  let l := ThetaSDP.theta Hᶜ-1
   have hk : 0 < k := sub_pos.mpr hbase
   have hl : 0 < l := by
     have h := two_le_theta_compl_cone G hr
     dsimp [l,H]; linarith
-  have ht : LovaszTheta.theta Gᶜ = k+1 := by dsimp [k]; ring
-  have hu : LovaszTheta.theta Hᶜ = l+1 := by dsimp [l]; ring
+  have ht : ThetaSDP.theta Gᶜ = k+1 := by dsimp [k]; ring
+  have hu : ThetaSDP.theta Hᶜ = l+1 := by dsimp [l]; ring
   change IsGreatest {s : ℝ | 0 < s ∧ Nonempty (ConeBlocks r (1/k) s)} (1/l)
   constructor
   · obtain ⟨p⟩ := exists_theta_kernel G k hk ht
@@ -46,11 +46,11 @@ theorem cone_sdp_optimum {V : Type*} [Fintype V] [Nonempty V]
 along the layers. -/
 theorem cone_scalar_optimum {V : Type*} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) {r : ℕ} (hr : 0 < r)
-    (hbase : 1 < LovaszTheta.theta Gᶜ) :
-    IsGreatest {s : ℝ | 0 < s ∧ Nonempty (ScalarConePath r (1/(LovaszTheta.theta Gᶜ-1)) s)}
-      (1/(LovaszTheta.theta (generalizedGraph r G)ᶜ-1)) := by
+    (hbase : 1 < ThetaSDP.theta Gᶜ) :
+    IsGreatest {s : ℝ | 0 < s ∧ Nonempty (ScalarConePath r (1/(ThetaSDP.theta Gᶜ-1)) s)}
+      (1/(ThetaSDP.theta (generalizedGraph r G)ᶜ-1)) := by
   have h := cone_sdp_optimum G hr hbase
-  have hb : 0 ≤ 1/(LovaszTheta.theta Gᶜ-1) := div_nonneg zero_le_one (sub_nonneg.mpr hbase.le)
+  have hb : 0 ≤ 1/(ThetaSDP.theta Gᶜ-1) := div_nonneg zero_le_one (sub_nonneg.mpr hbase.le)
   constructor
   · exact ⟨h.1.1, (scalarPath_iff_blocks hr hb h.1.1.le).2 h.1.2⟩
   · rintro s ⟨hs,hp⟩

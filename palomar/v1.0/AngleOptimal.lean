@@ -112,11 +112,11 @@ theorem exists_optimal_saturated {r : ℕ} (hr : 0 < r) {b : ℝ} (hb : 0 < b) (
 /-- The graph's ordinary optimal cone parameter admits a lift preserving
 all edge inner products in just one extra coordinate. -/
 theorem exists_optimal_signed {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V)
-    (ht : 1 < LovaszTheta.theta Gᶜ) {r : ℕ} (hr : 0 < r) :
-    Nonempty (SignedAmplitudes r (1/(LovaszTheta.theta Gᶜ-1))
-      (1/(LovaszTheta.theta (generalizedGraph r G)ᶜ-1))) := by
+    (ht : 1 < ThetaSDP.theta Gᶜ) {r : ℕ} (hr : 0 < r) :
+    Nonempty (SignedAmplitudes r (1/(ThetaSDP.theta Gᶜ-1))
+      (1/(ThetaSDP.theta (generalizedGraph r G)ᶜ-1))) := by
   obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hr)
-  let b := 1/(LovaszTheta.theta Gᶜ-1)
+  let b := 1/(ThetaSDP.theta Gᶜ-1)
   have hpos := sub_pos.mpr ht
   have hb : 0 < b := div_pos zero_lt_one hpos
   have hedge : ∃ i j, G.Adj i j := by
@@ -135,12 +135,12 @@ theorem exists_optimal_signed {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGr
 by D, the new optimal cone vectors are indexed by Option D, whose cardinality
 is one larger. -/
 theorem optimal_color_add_coordinate {V D : Type*} [Fintype V] [Nonempty V] [Fintype D]
-    (G : SimpleGraph V) (ht : 1 < LovaszTheta.theta Gᶜ) {r : ℕ} (hr : 0 < r)
+    (G : SimpleGraph V) (ht : 1 < ThetaSDP.theta Gᶜ) {r : ℕ} (hr : 0 < r)
     (c : V → D → ℝ) (hu : ∀ i, coordDot (c i) (c i) = 1)
-    (he : ∀ i j, G.Adj i j → coordDot (c i) (c j) = -(1/(LovaszTheta.theta Gᶜ-1))) :
+    (he : ∀ i j, G.Adj i j → coordDot (c i) (c j) = -(1/(ThetaSDP.theta Gᶜ-1))) :
     ∃ y : ConeVertex r V → Option D → ℝ, (∀ i, coordDot (y i) (y i)=1) ∧
       ∀ i j, (generalizedGraph r G).Adj i j → coordDot (y i) (y j) =
-        -(1/(LovaszTheta.theta (generalizedGraph r G)ᶜ-1)) := by
+        -(1/(ThetaSDP.theta (generalizedGraph r G)ᶜ-1)) := by
   obtain ⟨p⟩ := exists_optimal_signed G ht hr
   exact ⟨p.extend c,p.unit_lift c hu,fun _ _ e => p.strict_edge_lift c he e⟩
 

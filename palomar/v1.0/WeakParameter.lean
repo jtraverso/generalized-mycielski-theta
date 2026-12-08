@@ -33,7 +33,7 @@ theorem weakGram_slope_le_one {G : SimpleGraph V} {a b : V} (e : G.Adj a b)
 private theorem positive_weak_gram (G : SimpleGraph V) {a b : V} (e : G.Adj a b) :
     ∃ s : ℝ, 0 < s ∧ ∃ U, WeakGram G s U := by
   letI : Nonempty V := ⟨a⟩
-  let k := LovaszTheta.theta Gᶜ-1
+  let k := ThetaSDP.theta Gᶜ-1
   have hk : 0 < k := by have := two_le_theta_compl_of_edge G e; dsimp [k]; linarith
   obtain ⟨U,hU,diag,ed⟩ := gram_at_threshold G k hk (by dsimp [k]; linarith)
   exact ⟨1/k,by positivity,U,hU,diag,fun i j h => (ed i j h).le⟩

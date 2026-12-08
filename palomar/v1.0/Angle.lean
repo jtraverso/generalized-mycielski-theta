@@ -110,19 +110,19 @@ theorem ScalarConePath.le_cos_coneAngle {r : ℕ} {s : ℝ} (hs : 0 ≤ s)
 
 /-- Closed formula for every finite input graph with complementary theta two. -/
 theorem theta_at_two_all_heights {V : Type*} [Fintype V] [Nonempty V] (G : SimpleGraph V)
-    (ht : LovaszTheta.theta Gᶜ = 2) {r : ℕ} (hr : 0 < r) :
-    LovaszTheta.theta (generalizedGraph r G)ᶜ = 1+1/Real.cos (coneAngle r) := by
-  have h := cone_scalar_optimum G hr (show 1 < LovaszTheta.theta Gᶜ by linarith)
+    (ht : ThetaSDP.theta Gᶜ = 2) {r : ℕ} (hr : 0 < r) :
+    ThetaSDP.theta (generalizedGraph r G)ᶜ = 1+1/Real.cos (coneAngle r) := by
+  have h := cone_scalar_optimum G hr (show 1 < ThetaSDP.theta Gᶜ by linarith)
   rw [ht] at h
   norm_num only [sub_self, Nat.reduceSub, show (2:ℝ)-1=1 by norm_num, div_one] at h
-  let u := 1/(LovaszTheta.theta (generalizedGraph r G)ᶜ-1)
+  let u := 1/(ThetaSDP.theta (generalizedGraph r G)ᶜ-1)
   have hu : u = Real.cos (coneAngle r) := by
     obtain ⟨p⟩ := h.1.2
     exact le_antisymm (p.le_cos_coneAngle h.1.1.le) (h.2 ⟨angle_cos_pos hr,⟨circularPath r⟩⟩)
-  have hpos : 0 < LovaszTheta.theta (generalizedGraph r G)ᶜ-1 := by
+  have hpos : 0 < ThetaSDP.theta (generalizedGraph r G)ᶜ-1 := by
     linarith only [two_le_theta_compl_cone G hr]
   have eqn := (div_eq_iff hpos.ne').1 hu
-  have ee : 1/Real.cos (coneAngle r) = LovaszTheta.theta (generalizedGraph r G)ᶜ-1 := by
+  have ee : 1/Real.cos (coneAngle r) = ThetaSDP.theta (generalizedGraph r G)ᶜ-1 := by
     apply (div_eq_iff (angle_cos_pos hr).ne').2
     linarith only [eqn]
   linarith

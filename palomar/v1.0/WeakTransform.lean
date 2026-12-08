@@ -16,8 +16,8 @@ namespace MycielskiTheta
 
 theorem theta_eq_coneTransform {V : Type*} [Fintype V] [Nonempty V]
     (G : SimpleGraph V) {r : ℕ} (hr : 0 < r) :
-    LovaszTheta.theta (generalizedGraph r G)ᶜ = coneTransform r (LovaszTheta.theta Gᶜ) := by
-  by_cases h : 1 < LovaszTheta.theta Gᶜ
+    ThetaSDP.theta (generalizedGraph r G)ᶜ = coneTransform r (ThetaSDP.theta Gᶜ) := by
+  by_cases h : 1 < ThetaSDP.theta Gᶜ
   · have hm := cone_scalar_optimum G hr h
     rw [coneTransform,if_neg (ne_of_gt h),hm.csSup_eq]
     simp only [one_div,inv_inv]; ring

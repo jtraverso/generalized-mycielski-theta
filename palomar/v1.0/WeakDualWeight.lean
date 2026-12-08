@@ -126,9 +126,9 @@ theorem exists_weak_dual_weight (G : SimpleGraph V) (b : ℝ) (U : Matrix V V �
       change star (W (j,i)) = W (i,j)
       simpa using Ws j i
     · intro y
-      rw [star_trivial, ← LovaszTheta.pairing_vecMulVec]
+      rw [star_trivial, ← ThetaSDP.pairing_vecMulVec]
       have isP : (Matrix.vecMulVec y y).PosSemidef := by simpa using Matrix.posSemidef_vecMulVec_self_star y
-      simpa only [eval,LovaszTheta.pairing,X] using Wcone _ isP
+      simpa only [eval,ThetaSDP.pairing,X] using Wcone _ isP
   refine ⟨⟨X,hX,fun i j => Wn (i,j),zeroW,?_,?_,?_⟩⟩
   · intro i j a
     have h := eqterm (i,j)

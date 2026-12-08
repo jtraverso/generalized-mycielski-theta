@@ -62,7 +62,7 @@ related_formalizations:
 - id: https://github.com/jinshanmu/LovaszTheta/tree/37019ecfa2c34ce22c8a9fe9f54e97efb01c71df
   relationship: other
   note: Historical direct dependency of the original frozen preprint; replaced in this candidate port, with attribution retained.
-- id: https://github.com/jtraverso/lovasz-theta/tree/4c1348ac923434e5f783338a85e6f704577c8b0e
+- id: https://github.com/jtraverso/lovasz-theta/tree/a5cacd79836e585003ecd54e814c4436cb5282cf
   relationship: builds-on
   note: Direct pinned author-maintained ThetaSDP dependency, independently implemented from Mathlib.
 review:

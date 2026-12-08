@@ -7,10 +7,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "4c1348ac923434e5f783338a85e6f704577c8b0e",
+      "rev": "a5cacd79836e585003ecd54e814c4436cb5282cf",
       "name": "lovasz_theta",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "4c1348ac923434e5f783338a85e6f704577c8b0e",
+      "inputRev": "a5cacd79836e585003ecd54e814c4436cb5282cf",
       "inherited": false,
       "configFile": "lakefile.toml"
     },

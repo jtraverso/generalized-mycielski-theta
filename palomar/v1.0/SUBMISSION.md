@@ -19,3 +19,5 @@
 4. **Registration decision:** after Palomar mechanical verification and editorial review, the author must review and explicitly authorize final registration. A preflight run or a submitted intake does not alone assign a public Palomar ID.
 
 The source preprint and the registry package are distinct: publishing or modifying the latter does not rewrite the frozen preprint 1.0 or its release assets.
+
+Packaging note (2026-12-08): Palomar preflight requires exactly one conventional root licence file. `LICENSE` remains the Apache-2.0 legal licence; the explanatory CC BY / Apache allocation has been preserved as [`LEGAL_NOTICES.md`](../../LEGAL_NOTICES.md). The initial preflight failed on this filename conflict before Lean was compiled; a fresh full run is required.

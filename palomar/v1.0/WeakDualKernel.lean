@@ -1,8 +1,11 @@
 module
 
-public import all WeakDualWeight
-public import all WeakParameter
-public import all WeakCompression
+public import WeakDualWeight
+import all WeakDualWeight
+public import WeakParameter
+import all WeakParameter
+public import WeakCompression
+import all WeakCompression
 
 @[expose] public section
 

@@ -1,9 +1,13 @@
 module
 
-public import all ScalarDomain
-public import all SDPOptimum
-public import all WeakLift
-public import all WeakDualKernel
+public import ScalarDomain
+import all ScalarDomain
+public import SDPOptimum
+import all SDPOptimum
+public import WeakLift
+import all WeakLift
+public import WeakDualKernel
+import all WeakDualKernel
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
 public import LovaszTheta.Duality
-public import all Lift
+public import Lift
+import all Lift
 public import Mathlib.Tactic
 
 @[expose] public section

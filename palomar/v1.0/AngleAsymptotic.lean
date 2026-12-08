@@ -1,6 +1,7 @@
 module
 
-public import all Angle
+public import Angle
+import all Angle
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecificLimits.Basic
 

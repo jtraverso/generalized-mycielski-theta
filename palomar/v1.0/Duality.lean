@@ -1,7 +1,9 @@
 module
 
-public import all Coloring
-public import all SpectralPair
+public import Coloring
+import all Coloring
+public import SpectralPair
+import all SpectralPair
 public import LovaszTheta.Duality
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.Tactic

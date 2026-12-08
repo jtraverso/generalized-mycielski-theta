@@ -1,6 +1,7 @@
 module
 
-public import all Angle
+public import Angle
+import all Angle
 public import Mathlib.Topology.Order.IntermediateValue
 
 @[expose] public section

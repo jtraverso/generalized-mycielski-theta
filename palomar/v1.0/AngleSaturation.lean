@@ -1,8 +1,11 @@
 module
 
-public import all AngleAdvance
-public import all Optimality
-public import all Coloring
+public import AngleAdvance
+import all AngleAdvance
+public import Optimality
+import all Optimality
+public import Coloring
+import all Coloring
 
 @[expose] public section
 

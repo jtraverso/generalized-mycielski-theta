@@ -1,6 +1,7 @@
 module
 
-public import all Lift
+public import Lift
+import all Lift
 public import Mathlib.Tactic.Ring
 
 @[expose] public section

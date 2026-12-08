@@ -1,9 +1,13 @@
 module
 
-public import all ScalarDomain
-public import all Attainment
-public import all GeneralUnique
-public import all StrictGrowth
+public import ScalarDomain
+import all ScalarDomain
+public import Attainment
+import all Attainment
+public import GeneralUnique
+import all GeneralUnique
+public import StrictGrowth
+import all StrictGrowth
 
 @[expose] public section
 

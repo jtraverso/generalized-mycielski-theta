@@ -1,6 +1,7 @@
 module
 
-public import all KernelCompression
+public import KernelCompression
+import all KernelCompression
 
 @[expose] public section
 

@@ -1,7 +1,9 @@
 module
 
-public import all AngleOptimal
-public import all ScalarDomain
+public import AngleOptimal
+import all AngleOptimal
+public import ScalarDomain
+import all ScalarDomain
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
 @[expose] public section

@@ -1,52 +1,98 @@
 module
 
-public import all OptimalRank
-public import all AngleIteration
-public import all AngleMap
-public import all ScalarOrder
-public import all TransformRates
-public import all LayerRecurrence
-public import all AngleOptimal
-public import all AngleSaturation
-public import all AngleAdvance
-public import all RealThree
-public import all ScalarDomain
-public import all ExponentialTransform
-public import all WeakDualKernel
-public import all WeakTransform
-public import all WeakLift
-public import all WeakDualWeight
-public import all ExponentialRate
-public import all WeakCompression
-public import all AngleAsymptotic
-public import all ExponentialLower
-public import all WeakParameter
-public import all WeakDualSeparation
-public import all ExponentialGeometry
-public import all ExponentialWitness
-public import all Angle
-public import all SevenAngle
-public import all Anchor
-public import all ScalarBlocks
-public import all SDPOptimum
-public import all ConeBlocks
-public import all InputThree
-public import all StrictGrowth
-public import all Universal
-public import all EdgeBound
-public import all Duality
-public import all ThetaThree
-public import all Optimality
-public import all Attainment
-public import all KernelCompression
+public import OptimalRank
+import all OptimalRank
+public import AngleIteration
+import all AngleIteration
+public import AngleMap
+import all AngleMap
+public import ScalarOrder
+import all ScalarOrder
+public import TransformRates
+import all TransformRates
+public import LayerRecurrence
+import all LayerRecurrence
+public import AngleOptimal
+import all AngleOptimal
+public import AngleSaturation
+import all AngleSaturation
+public import AngleAdvance
+import all AngleAdvance
+public import RealThree
+import all RealThree
+public import ScalarDomain
+import all ScalarDomain
+public import ExponentialTransform
+import all ExponentialTransform
+public import WeakDualKernel
+import all WeakDualKernel
+public import WeakTransform
+import all WeakTransform
+public import WeakLift
+import all WeakLift
+public import WeakDualWeight
+import all WeakDualWeight
+public import ExponentialRate
+import all ExponentialRate
+public import WeakCompression
+import all WeakCompression
+public import AngleAsymptotic
+import all AngleAsymptotic
+public import ExponentialLower
+import all ExponentialLower
+public import WeakParameter
+import all WeakParameter
+public import WeakDualSeparation
+import all WeakDualSeparation
+public import ExponentialGeometry
+import all ExponentialGeometry
+public import ExponentialWitness
+import all ExponentialWitness
+public import Angle
+import all Angle
+public import SevenAngle
+import all SevenAngle
+public import Anchor
+import all Anchor
+public import ScalarBlocks
+import all ScalarBlocks
+public import SDPOptimum
+import all SDPOptimum
+public import ConeBlocks
+import all ConeBlocks
+public import InputThree
+import all InputThree
+public import StrictGrowth
+import all StrictGrowth
+public import Universal
+import all Universal
+public import EdgeBound
+import all EdgeBound
+public import Duality
+import all Duality
+public import ThetaThree
+import all ThetaThree
+public import Optimality
+import all Optimality
+public import Attainment
+import all Attainment
+public import KernelCompression
+import all KernelCompression
 public import LovaszTheta.Duality
-public import all SpectralPair
-public import all Coordinates
-public import all Compression
-public import all Lift
-public import all Coloring
-public import all ThreeLayers
-public import all GeneralUnique
+public import SpectralPair
+import all SpectralPair
+public import Coordinates
+import all Coordinates
+public import Compression
+import all Compression
+public import Lift
+import all Lift
+public import Coloring
+import all Coloring
+public import ThreeLayers
+import all ThreeLayers
+public import GeneralUnique
+import all GeneralUnique
 
 @[expose] public section
 

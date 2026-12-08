@@ -1,10 +1,15 @@
 module
 
-public import all GeneralUnique
-public import all Duality
-public import all ConeBlocks
-public import all Attainment
-public import all EdgeBound
+public import GeneralUnique
+import all GeneralUnique
+public import Duality
+import all Duality
+public import ConeBlocks
+import all ConeBlocks
+public import Attainment
+import all Attainment
+public import EdgeBound
+import all EdgeBound
 
 @[expose] public section
 

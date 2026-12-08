@@ -1,6 +1,7 @@
 module
 
-public import all ConeBlocks
+public import ConeBlocks
+import all ConeBlocks
 public import Mathlib.Tactic
 
 @[expose] public section

@@ -1,6 +1,7 @@
 module
 
-public import all ThreeLayerPolynomial
+public import ThreeLayerPolynomial
+import all ThreeLayerPolynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Tactic.FunProp
 

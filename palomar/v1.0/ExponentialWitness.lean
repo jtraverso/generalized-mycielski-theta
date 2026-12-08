@@ -1,6 +1,7 @@
 module
 
-public import all ExponentialGeometry
+public import ExponentialGeometry
+import all ExponentialGeometry
 
 @[expose] public section
 

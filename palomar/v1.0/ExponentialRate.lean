@@ -1,9 +1,13 @@
 module
 
-public import all SDPOptimum
-public import all ExponentialWitness
-public import all ExponentialLower
-public import all ScalarDomain
+public import SDPOptimum
+import all SDPOptimum
+public import ExponentialWitness
+import all ExponentialWitness
+public import ExponentialLower
+import all ExponentialLower
+public import ScalarDomain
+import all ScalarDomain
 
 @[expose] public section
 

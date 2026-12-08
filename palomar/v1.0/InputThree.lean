@@ -1,6 +1,7 @@
 module
 
-public import all ThetaThree
+public import ThetaThree
+import all ThetaThree
 
 @[expose] public section
 

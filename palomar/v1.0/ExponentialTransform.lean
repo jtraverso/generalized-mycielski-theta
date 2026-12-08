@@ -1,7 +1,9 @@
 module
 
-public import all ScalarDomain
-public import all ExponentialRate
+public import ScalarDomain
+import all ScalarDomain
+public import ExponentialRate
+import all ExponentialRate
 
 @[expose] public section
 

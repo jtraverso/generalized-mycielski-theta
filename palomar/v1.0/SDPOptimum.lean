@@ -1,7 +1,9 @@
 module
 
-public import all Universal
-public import all ScalarBlocks
+public import Universal
+import all Universal
+public import ScalarBlocks
+import all ScalarBlocks
 
 @[expose] public section
 

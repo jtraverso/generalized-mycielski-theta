@@ -1,7 +1,9 @@
 module
 
-public import all WeakDualSeparation
-public import all Duality
+public import WeakDualSeparation
+import all WeakDualSeparation
+public import Duality
+import all Duality
 
 @[expose] public section
 

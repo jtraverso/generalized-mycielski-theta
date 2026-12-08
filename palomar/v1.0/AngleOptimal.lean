@@ -1,6 +1,7 @@
 module
 
-public import all AngleSaturation
+public import AngleSaturation
+import all AngleSaturation
 
 @[expose] public section
 

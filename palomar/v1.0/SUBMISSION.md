@@ -21,3 +21,10 @@
 The source preprint and the registry package are distinct: publishing or modifying the latter does not rewrite the frozen preprint 1.0 or its release assets.
 
 Packaging note (2026-12-08): Palomar preflight requires exactly one conventional root licence file. `LICENSE` remains the Apache-2.0 legal licence; the explanatory CC BY / Apache allocation has been preserved as [`LEGAL_NOTICES.md`](../../LEGAL_NOTICES.md). The initial preflight failed on this filename conflict before Lean was compiled; a fresh full run is required.
+
+## Follow-up preflight (2026-12-08)
+
+- Run [48032869501](https://github.com/jtraverso/generalized-mycielski-theta/actions/runs/48032869501) on `0ad37dabf8e8e318d6117d154a2391ad5acf14c2`: preparation passed (`ready=true`); the Solution build failed. The mechanical report identifies two independent blockers: invalid Lean 4.36 `public import all Lift` syntax in `Coloring.lean`, and a read-only `.lake/packages/lovasz_theta/Lean/.lake` build path for `LovaszTheta.Theta`.
+- This revision separates `public import X` and `import all X` in all affected project modules, as instructed by Lean's diagnostic. The theorem statements, proof bodies, Challenge, Comparator configuration, and dependency pins are unchanged. A fresh full preflight is required; the import repair is not yet kernel-verified.
+- The nested dependency remains pinned to the original upstream commit. The sandbox failure is not bypassed, and no unlicensed upstream source is copied. If the next run reproduces the read-only error, report the nested-dependency build-path problem to Palomar maintainers or use an explicitly licensed, supported dependency layout with documented provenance.
+- Registry submission and registration remain pending; a public reusable-workflow run is advisory, not a registry entry.

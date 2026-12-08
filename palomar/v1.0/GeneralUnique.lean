@@ -1,6 +1,7 @@
 module
 
-public import all GeneralExistence
+public import GeneralExistence
+import all GeneralExistence
 public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section

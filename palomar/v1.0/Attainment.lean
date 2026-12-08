@@ -1,8 +1,11 @@
 module
 
-public import all Coloring
-public import all Optimality
-public import all Coordinates
+public import Coloring
+import all Coloring
+public import Optimality
+import all Optimality
+public import Coordinates
+import all Coordinates
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum

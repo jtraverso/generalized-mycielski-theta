@@ -1,6 +1,7 @@
 module
 
-public import all WeakParameter
+public import WeakParameter
+import all WeakParameter
 
 @[expose] public section
 

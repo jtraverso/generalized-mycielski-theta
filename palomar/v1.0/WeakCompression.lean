@@ -1,7 +1,9 @@
 module
 
-public import all ConeBlocks
-public import all Optimality
+public import ConeBlocks
+import all ConeBlocks
+public import Optimality
+import all Optimality
 
 @[expose] public section
 

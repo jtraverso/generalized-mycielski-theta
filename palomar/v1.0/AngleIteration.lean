@@ -1,8 +1,11 @@
 module
 
-public import all AngleMap
-public import all ConeBlocks
-public import all Optimality
+public import AngleMap
+import all AngleMap
+public import ConeBlocks
+import all ConeBlocks
+public import Optimality
+import all Optimality
 
 @[expose] public section
 

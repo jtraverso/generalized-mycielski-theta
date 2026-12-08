@@ -1,7 +1,9 @@
 module
 
-public import all ScalarDomain
-public import all WeakCompression
+public import ScalarDomain
+import all ScalarDomain
+public import WeakCompression
+import all WeakCompression
 
 @[expose] public section
 

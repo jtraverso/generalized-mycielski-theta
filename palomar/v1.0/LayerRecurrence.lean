@@ -1,6 +1,7 @@
 module
 
-public import all AngleOptimal
+public import AngleOptimal
+import all AngleOptimal
 
 @[expose] public section
 

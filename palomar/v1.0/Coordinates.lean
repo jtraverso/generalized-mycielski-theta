@@ -1,6 +1,7 @@
 module
 
-public import all ThreeLayerPolynomial
+public import ThreeLayerPolynomial
+import all ThreeLayerPolynomial
 public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section

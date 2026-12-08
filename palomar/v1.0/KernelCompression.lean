@@ -1,7 +1,9 @@
 module
 
-public import all SpectralPair
-public import all Coloring
+public import SpectralPair
+import all SpectralPair
+public import Coloring
+import all Coloring
 public import Mathlib.Tactic
 
 @[expose] public section

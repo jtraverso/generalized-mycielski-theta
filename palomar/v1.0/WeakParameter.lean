@@ -1,6 +1,7 @@
 module
 
-public import all Universal
+public import Universal
+import all Universal
 
 @[expose] public section
 

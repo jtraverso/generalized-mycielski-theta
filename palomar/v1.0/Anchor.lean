@@ -1,7 +1,9 @@
 module
 
-public import all ThetaThree
-public import all SevenAngle
+public import ThetaThree
+import all ThetaThree
+public import SevenAngle
+import all SevenAngle
 
 @[expose] public section
 

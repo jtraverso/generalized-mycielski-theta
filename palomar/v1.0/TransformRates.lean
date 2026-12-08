@@ -1,10 +1,15 @@
 module
 
-public import all WeakTransform
-public import all AngleAsymptotic
-public import all ExponentialTransform
-public import all InputThree
-public import all AngleOptimal
+public import WeakTransform
+import all WeakTransform
+public import AngleAsymptotic
+import all AngleAsymptotic
+public import ExponentialTransform
+import all ExponentialTransform
+public import InputThree
+import all InputThree
+public import AngleOptimal
+import all AngleOptimal
 
 @[expose] public section
 

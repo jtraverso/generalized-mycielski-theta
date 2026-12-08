@@ -1,8 +1,11 @@
 module
 
-public import all ConeBlocks
-public import all Duality
-public import all EdgeBound
+public import ConeBlocks
+import all ConeBlocks
+public import Duality
+import all Duality
+public import EdgeBound
+import all EdgeBound
 
 @[expose] public section
 

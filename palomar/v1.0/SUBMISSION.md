@@ -20,7 +20,7 @@
 
 The source preprint and the registry package are distinct: publishing or modifying the latter does not rewrite the frozen preprint 1.0 or its release assets.
 
-Packaging note (2026-12-08): Palomar preflight requires exactly one conventional root licence file. `LICENSE` remains the Apache-2.0 legal licence; the explanatory CC BY / Apache allocation has been preserved as [`LEGAL_NOTICES.md`](../../LEGAL_NOTICES.md). The initial preflight failed on this filename conflict before Lean was compiled; a fresh full run is required.
+Packaging note (2026-12-08): Palomar preflight requires exactly one conventional root licence file. `LICENSE` is the Apache-2.0 legal licence. As of 2026-12-09, all repository contents, including manuscripts and companions, are licensed under Apache-2.0; see [`LEGAL_NOTICES.md`](../../LEGAL_NOTICES.md). The initial preflight failed on this filename conflict before Lean was compiled; a fresh full run is required.
 
 ## Follow-up preflight (2026-12-08)
 

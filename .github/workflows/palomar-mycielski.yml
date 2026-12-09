@@ -1,14 +1,5 @@
 name: Palomar preflight — Mycielski theta 1.0
 on:
-  push:
-    branches: [main, palomar-own-sdp]
-    paths:
-      - 'palomar/v1.0/**'
-      - '.github/workflows/palomar-mycielski.yml'
-      - 'LICENSE'
-      - 'LEGAL_NOTICES.md'
-      - 'NOTICE.md'
-      - 'README.md'
   workflow_dispatch:
 permissions:
   contents: read

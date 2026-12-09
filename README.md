@@ -31,4 +31,4 @@ After extracting the complete edition, run `python3 scripts/verify_release.py` f
 
 Juan Pablo Traverso Gianini. *The Lovász theta number of generalized Mycielski graphs*. Preprint 1.0, 2026. Zenodo DOI reserved for this edition: [10.5281/zenodo.24749843](https://doi.org/10.5281/zenodo.24749843).
 
-The manuscripts and companions are available under CC BY 4.0. The author's Lean code and Python scripts use Apache 2.0. [Citation metadata](CITATION.cff) · [Licenses](LEGAL_NOTICES.md) · [Attribution](NOTICE.md)
+All contents of this repository, including the manuscripts, translations, companions, figures, documents, Lean code and Python scripts, are licensed under Apache-2.0. The published preprint editions on Zenodo are also available under CC-BY-4.0. [Citation metadata](CITATION.cff) · [Licenses](LEGAL_NOTICES.md) · [Attribution](NOTICE.md)

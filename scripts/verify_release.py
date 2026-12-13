@@ -100,7 +100,15 @@ def check_records():
         require(len(matches)==1 and digest(matches[0])==item["sha256"] and not item["errors"], item["filename"])
     require(len(editorial["editions"])==4, "Four typeset editions")
     release=json.loads((ROOT/"publication/MYCIELSKI_RELEASE_AUDIT.json").read_text())
-    require(release["cff_sha256"]==digest(ROOT/"CITATION.cff"), "CFF validation record")
+    # The audit record describes the preprint 1.0 release. CITATION.cff was updated afterwards
+    # (repository relicensed under Apache-2.0), so compare with the copy frozen in the release archive.
+    archive=ROOT/"archives"/ARCHIVE
+    if archive.is_file():
+        with ZipFile(archive) as z:
+            frozen=hashlib.sha256(z.read("CITATION.cff")).hexdigest()
+        require(release["cff_sha256"]==frozen, "CFF validation record (release archive)")
+    else:
+        require(release["cff_sha256"]==digest(ROOT/"CITATION.cff"), "CFF validation record")
     require(json.loads((ROOT/"PUBLICATION_INDEX.json").read_text())["status"]=="public-preprint", "Publication status")
 
 def main():
@@ -113,11 +121,15 @@ def main():
     if archive.parent.exists() and any(archive.parent.iterdir()):
         require(archive.is_file(), "Missing distribution archive")
         require((archive.parent/(ARCHIVE+".sha256")).read_text().split()==[digest(archive),ARCHIVE], "Distribution SHA-256")
+        # The archive is the frozen preprint 1.0 distribution. Its paper package must stay
+        # byte-identical in the repository; root files (licensing, README, palomar/, workflows)
+        # may evolve after the release and are covered by manifest_sha256.txt instead.
+        prefix=PAPER.relative_to(ROOT).as_posix()+"/"
         with ZipFile(archive) as z:
-            members=safe_names(z)
-            inventory={p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*") if p.is_file()
-                       and p.relative_to(ROOT).parts[0] not in (".git","archives") and "__pycache__" not in p.parts}
-            require(set(members)==inventory, "Distribution inventory")
+            members=[m for m in safe_names(z) if m.startswith(prefix)]
+            inventory={p.relative_to(ROOT).as_posix() for p in PAPER.rglob("*") if p.is_file()
+                       and "__pycache__" not in p.parts}
+            require(set(members)==inventory, "Distribution inventory (paper package)")
             for name in members:
                 require(z.read(name)==(ROOT/name).read_bytes(), "Distribution differs: "+name)
     print(f"PASS: {root_count} root-manifest entries; {paper_count} preprint entries; bilingual documents, proof freeze and audit evidence.")
